@@ -1,86 +1,59 @@
-import { getFileBySlug } from '@/lib/mdx'
-import { MDXRemote } from 'next-mdx-remote/rsc'
-import { Section } from '@/components/motion/Section'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Metadata } from 'next'
-import { siteConfig } from '@/lib/seo'
+import { buildPageMetadata } from '@/lib/seo'
+import { getAllFilesFrontMatter, getFileBySlug } from '@/lib/mdx'
+import { MdxArticleLayout } from '@/components/mdx/MdxArticleLayout'
 
-interface PageProps {
-  params: { slug: string }
+export async function generateStaticParams() {
+  const notes = await getAllFilesFrontMatter('notes')
+  return notes.map((note) => ({ slug: note.slug }))
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
   const { slug } = await params
-  
-  // Try to get the file
-  const note = await getFileBySlug('notes', slug).catch(() => null)
-  
-  if (!note) {
-    return { title: 'Note Not Found' }
-  }
-
-  const { frontMatter } = note
-
-  return {
-    title: frontMatter.title,
-    description: frontMatter.summary || siteConfig.description,
-    openGraph: {
-      title: frontMatter.title,
-      description: frontMatter.summary || siteConfig.description,
-      type: 'article',
-      publishedTime: frontMatter.date,
-      url: `${siteConfig.url}/notes/${slug}`,
-      images: [{
-        url: frontMatter.image || siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: frontMatter.title,
-      }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      images: [frontMatter.image || siteConfig.ogImage],
-    },
+  try {
+    const doc = await getFileBySlug('notes', slug)
+    return buildPageMetadata({
+      title: doc.frontMatter.title,
+      description:
+        doc.frontMatter.summary ||
+        doc.frontMatter.description ||
+        doc.frontMatter.title,
+      path: `/notes/${doc.frontMatter.slug}`,
+      noIndex: true,
+    })
+  } catch {
+    return { title: 'Note Not Found', robots: { index: false, follow: false } }
   }
 }
 
-export default async function NotePage({ params }: PageProps) {
+export default async function NoteDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
   const { slug } = await params
-
-  // Inline catch to keep the UI logic clean
-  const note = await getFileBySlug('notes', slug).catch(() => null)
-
-  if (!note) {
+  let doc
+  try {
+    doc = await getFileBySlug('notes', slug)
+  } catch {
     notFound()
   }
 
-  const { frontMatter, mdxSource } = note
-
   return (
-    <Section>
-      <Link 
-        href="/notes" 
-        className="text-sm text-muted-foreground hover:text-primary mb-8 block transition-colors"
-      >
-        ← Back to notes
-      </Link>
-      
-      <h1 className="font-bold text-3xl mb-2 tracking-tighter">
-        {frontMatter.title}
-      </h1>
-      
-      <time className="text-sm text-muted-foreground block mb-12">
-        {new Date(frontMatter.date).toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        })}
-      </time>
-
-      <article className="prose prose-neutral dark:prose-invert max-w-none">
-        <MDXRemote source={mdxSource} />
-      </article>
-    </Section>
+    <MdxArticleLayout
+      doc={doc}
+      pillarLabel="Personal Journal"
+      breadcrumbs={[
+        { name: 'Field Notes', href: '/notes' },
+        { name: doc.frontMatter.title, href: `/notes/${doc.frontMatter.slug}` },
+      ]}
+      path={`/notes/${doc.frontMatter.slug}`}
+      includeArticleSchema={false}
+      includeRelated={false}
+    />
   )
 }

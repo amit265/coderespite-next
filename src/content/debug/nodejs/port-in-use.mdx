@@ -1,0 +1,63 @@
+---
+title: "Fixing Node.js EADDRINUSE Port Already in Use Errors"
+description: "Locate orphaned Node processes occupying port 3000 or 8080 cleanly on Linux and macOS and add graceful SIGTERM shutdown handlers."
+date: "2026-07-18"
+category: "Node.js"
+difficulty: "Beginner"
+tags: ["nodejs", "docker", "system-design"]
+topics: ["nodejs", "docker"]
+---
+
+Restarting a crashed Node.js HTTP server or Next.js dev process often fails immediately because the previous socket listener still holds the TCP port.
+
+## Symptoms
+
+```text
+Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle (node:net:1897:16)
+```
+
+## Root Cause
+
+A prior dev server, background daemon, or Docker container remains bound to `127.0.0.1:3000` (or `0.0.0.0:3000`) after an unclean exit or detached terminal session.
+
+## Quick Fix
+
+Inspect which PID owns the port and terminate it gracefully before restarting:
+
+```bash
+# Find PID holding port 3000 (Linux / macOS)
+lsof -i :3000
+
+# Alternative on Linux using ss
+ss -tulpn | grep :3000
+
+# Send SIGTERM cleanly (replace <PID>)
+kill -15 <PID>
+```
+
+## Deep Explanation
+
+Avoid reaching straight for `kill -9` (`SIGKILL`) on backend workers connected to databases or file queues: `SIGKILL` skips event-loop cleanup, dropping active SQL connections and leaving temporary locks behind. Sending `SIGTERM` (`kill -15`) lets Node.js drain HTTP requests cleanly.
+
+Add explicit graceful shutdown handling to every production HTTP server:
+
+```ts
+const server = app.listen(3000)
+
+function shutdown(signal: string) {
+  console.info(`Received ${signal}, closing HTTP server...`)
+  server.close(() => {
+    process.exit(0)
+  })
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'))
+process.on('SIGINT', () => shutdown('SIGINT'))
+```
+
+## Prevention
+
+1. Implement `SIGTERM` / `SIGINT` hooks across custom Express, Fastify, and worker entrypoints.
+2. When running multiple microservices locally, bind ports via `process.env.PORT || 3000`.
+3. Close orphaned Docker containers cleanly with `docker compose down`.

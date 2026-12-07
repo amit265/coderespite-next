@@ -1,51 +1,75 @@
 import Link from 'next/link'
+import { buildPageMetadata } from '@/lib/seo'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
-import { Section } from '@/components/motion/Section'
-import { Metadata } from 'next'
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { GradientHeading } from '@/components/ui/GradientHeading'
+import { ArrowRight, Clock, NotebookPen } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Notes',
-  description: 'A collection of notes, reflections, and technical snippets.',
-}
+export const metadata = buildPageMetadata({
+  title: 'Personal Field Notes & Reflections',
+  description: 'Personal essays and observations outside the main developer workbench.',
+  path: '/notes',
+  noIndex: true,
+})
 
-export default async function NotesPage() {
+export default async function NotesIndexPage() {
   const notes = await getAllFilesFrontMatter('notes')
 
-  // Combine and sort by date descending
-  const allWriting = [...notes,].sort((a, b) =>
-    new Date(b.date).getTime() - new Date(a.date).getTime()
-  )
-
   return (
-    <Section>
-      <h1 className="font-bold text-3xl mb-8 tracking-tighter">Notes</h1>
-      <p className="prose prose-neutral dark:prose-invert mb-12 text-muted-foreground">
-        Short-form thoughts, technical reflections, and documentation of my learning process.
-      </p>
+    <div className="space-y-10">
+      <header className="space-y-4">
+        <Breadcrumbs items={[{ name: 'Field Notes', href: '/notes' }]} />
+        <div className="space-y-2 max-w-3xl">
+          <span className="text-xs text-primary font-semibold tracking-widest uppercase">
+            Personal Journal
+          </span>
+          <GradientHeading as="h1" className="text-3xl sm:text-4xl">
+            Personal Notes & Essays
+          </GradientHeading>
+          <p className="text-muted-foreground text-sm sm:text-base">
+            Quiet reflections preserved alongside technical writing—kept noindex so engineering pillars maintain crisp search focus.
+          </p>
+        </div>
+      </header>
 
-      <div className="flex flex-col gap-10">
-        {allWriting.map((item) => (
-          <div key={item.slug}>
-            <Link
-              href={`/notes/${item.slug}`}
-              className="group flex flex-col gap-1"
-            >
-              <h2 className="font-semibold text-xl group-hover:text-primary transition-colors">
-                {item.title}
-              </h2>
-              <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                <time>
-                  {new Date(item.date).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                </time>
-              </div>
-            </Link>
-          </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {notes.map((note) => (
+          <Link key={note.slug} href={`/notes/${note.slug}`} className="group">
+            <Card className="h-full border-border/60 hover:border-primary/40 transition-colors flex flex-col justify-between">
+              <CardHeader className="pb-2">
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                  <span className="inline-flex items-center gap-1 text-primary font-medium">
+                    <NotebookPen className="h-3 w-3" aria-hidden="true" />
+                    Note
+                  </span>
+                  {note.readingTimeMinutes && (
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="h-3 w-3" aria-hidden="true" />
+                      {note.readingTimeMinutes} min
+                    </span>
+                  )}
+                </div>
+                <CardTitle className="text-lg group-hover:text-primary transition-colors pt-1">
+                  {note.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {note.summary || note.description}
+                </p>
+                <div className="flex items-center justify-between text-xs pt-2 border-t border-border/40 text-muted-foreground">
+                  <span>{note.date}</span>
+                  <span className="text-primary font-medium inline-flex items-center gap-1">
+                    Read Note
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
         ))}
       </div>
-    </Section>
+    </div>
   )
 }

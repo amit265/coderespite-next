@@ -1,0 +1,51 @@
+---
+title: "Fixing Next.js Dynamic Server Usage & Suspense Bailout Errors"
+description: "Resolve Next.js App Router build failures triggered by useSearchParams(), cookies(), or headers() during static pre-rendering."
+date: "2026-07-17"
+category: "Next.js"
+difficulty: "Intermediate"
+tags: ["nextjs", "react", "typescript"]
+topics: ["nextjs", "react", "typescript"]
+---
+
+Next.js pre-renders App Router routes statically at build time unless dynamic request signals opt the route into request-time rendering or stream via Suspense.
+
+## Symptoms
+
+- `Error: useSearchParams() should be wrapped in a suspense boundary at page "/tools"`
+- `Dynamic server usage: Route couldn't be rendered statically because it used headers/cookies`
+
+## Root Cause
+
+Reading `useSearchParams()` inside a Client Component requires Next.js to know which subtree can fall back gracefully while query parameters resolve on the client. Similarly, reading `headers()` or `cookies()` directly inside a route marked static breaks pre-rendering.
+
+## Quick Fix
+
+Wrap Client Components calling `useSearchParams()` inside a `<Suspense>` boundary located in the Server layout or wrapper shell:
+
+```tsx
+import { Suspense } from 'react'
+import { InteractiveToolClient } from '@/components/InteractiveToolClient'
+
+export default function ToolPage() {
+  return (
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl" />}>
+      <InteractiveToolClient />
+    </Suspense>
+  )
+}
+```
+
+## Deep Explanation
+
+In Next.js App Router:
+
+1. Putting `'use client'` at the root of `page.tsx` forces the metadata shell and layout out of static optimization.
+2. Keeping `page.tsx` as a Server Component and wrapping children inside `<Suspense>` enables pre-rendering hero copy, breadcrumbs, JSON-LD, and SEO blocks cleanly during `next build`.
+3. For routes that intentionally depend on incoming cookies or auth headers on every request, export `export const dynamic = 'force-dynamic'` explicitly on the Server Component or Route Handler.
+
+## Prevention
+
+- Keep shared layout wrappers as Server Components with `<Suspense>` around interactive tool forms.
+- Read search parameters inside narrow leaf Client Components rather than top-level layouts.
+- Verify routes cleanly with `npm run build` before pushing commits.

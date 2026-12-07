@@ -3,8 +3,8 @@
 
 @theme {
   /* Fonts */
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
   /* Colors mapped to HSL variables */
   --color-border: hsl(var(--border));
@@ -37,6 +37,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     /* Muted obsidian light theme */
     --background: 240 10% 98%;
     --foreground: 240 10% 3.9%;
@@ -49,17 +50,22 @@
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 240 5.9% 10%;
     --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --muted-foreground: 240 3.8% 42%;
     --accent: 240 4.8% 95.9%;
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
+    --border: 240 5.9% 88%;
+    --input: 240 5.9% 88%;
     --ring: 263 90% 50%;
+
+    --scrollbar-track: #f1f5f9;
+    --scrollbar-thumb: #94a3b8;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
 
   .dark {
+    color-scheme: dark;
     /* Premium Obsidian & Deep Slate Dark Theme */
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
@@ -72,7 +78,7 @@
     --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
     --muted: 240 3.7% 12%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted-foreground: 240 5% 68%;
     --accent: 240 3.7% 15.9%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
@@ -80,6 +86,14 @@
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
     --ring: 263 90% 64%;
+
+    --scrollbar-track: #09090b;
+    --scrollbar-thumb: #3f3f46;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  html {
+    accent-color: hsl(var(--primary));
   }
 
   * {
@@ -92,11 +106,60 @@
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: hidden;
   }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+/* Native <dialog> modal scroll containment (prevents background page scrolling) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(9, 9, 11, 0.65);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Skip link & screen-reader visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Defer off-screen rendering for long card grids */
+.deferred-grid-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }
 
 /* Custom Utilities */
 @utility glassmorphism {
-  background: rgba(var(--background), 0.7);
+  background: hsl(var(--background) / 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -112,21 +175,19 @@
   }
 }
 
-/* Custom Scrollbar for premium dev vibe */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+/* Legacy fallback for browsers without standard scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
 
-::-webkit-scrollbar-track {
-  background: hsl(var(--background));
-}
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
 
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.5);
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
 }

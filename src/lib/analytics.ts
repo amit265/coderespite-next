@@ -1,53 +1,41 @@
-// CodeRespite Analytics Abstraction Layer
-
-export interface AnalyticsEvent {
-  eventName: string;
-  params?: Record<string, any>;
-}
+export type AnalyticsParams = Record<string, string | number | boolean | undefined>
 
 export interface UserProperties {
-  theme?: "dark" | "light";
-  device?: string;
-  browser?: string;
-  language?: string;
-  preferredTech?: string;
+  theme?: 'dark' | 'light' | 'system'
+  device?: string
+  browser?: string
+  language?: string
+  preferredTech?: string
+}
+
+type GtagWindow = Window & {
+  gtag?: (command: string, target: string, params?: AnalyticsParams | UserProperties) => void
 }
 
 class AnalyticsManager {
-  private isInitialized = false;
+  public trackEvent(eventName: string, params?: AnalyticsParams) {
+    if (typeof window === 'undefined') return
 
-  public init() {
-    if (typeof window === "undefined") return;
+    const cleanName = eventName.toLowerCase().replace(/\s+/g, '_')
 
-    console.log("[Analytics] Initializing Analytics & Growth engine...");
-    this.isInitialized = true;
-  }
-
-  public trackEvent(eventName: string, params?: Record<string, any>) {
-    if (typeof window === "undefined") return;
-
-    const cleanName = eventName.toLowerCase().replace(/\s+/g, "_");
-
-    if (process.env.NODE_ENV === "development") {
-      console.log(`[Analytics Event] ${cleanName}:`, params || {});
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`[Analytics Event] ${cleanName}:`, params || {})
     }
 
-    if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("event", cleanName, params);
+    const win = window as GtagWindow
+    if (typeof win.gtag === 'function') {
+      win.gtag('event', cleanName, params)
     }
   }
 
   public setUserProperties(properties: UserProperties) {
-    if (typeof window === "undefined") return;
+    if (typeof window === 'undefined') return
 
-    if (process.env.NODE_ENV === "development") {
-      console.log("[Analytics User Properties] Set:", properties);
-    }
-
-    if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("set", "user_properties", properties);
+    const win = window as GtagWindow
+    if (typeof win.gtag === 'function') {
+      win.gtag('set', 'user_properties', properties)
     }
   }
 }
 
-export const analytics = new AnalyticsManager();
+export const analytics = new AnalyticsManager()

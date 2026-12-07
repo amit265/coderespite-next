@@ -1,128 +1,133 @@
 import Link from 'next/link'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card'
+import { buildPageMetadata } from '@/lib/seo'
+import { getAllFilesFrontMatter } from '@/lib/mdx'
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { RelatedResources } from '@/components/seo/RelatedResources'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { GradientHeading } from '@/components/ui/GradientHeading'
-import { Section } from '@/components/motion/Section'
-import { getAllFilesFrontMatter } from '@/lib/mdx'
-import { BookOpen, Calendar, ArrowRight, Tag, Milestone } from 'lucide-react'
-import { Metadata } from 'next'
+import { ArrowRight, BookOpen, Clock, Code2, Sparkles } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Learning Hub',
-  description: 'Structured, deep-dive guides to master frontend ecosystems, system designs, and computer science concepts.',
-}
+export const metadata = buildPageMetadata({
+  title: 'Engineering Learning Hub — Guides, Playground & Quizzes',
+  description:
+    'In-depth software engineering guides covering React, Next.js App Router, TypeScript, Docker containers, PostgreSQL indexing, JWT auth, and Core Web Vitals.',
+  path: '/learn',
+  keywords: [
+    'react nextjs tutorials',
+    'typescript tsconfig guide',
+    'docker fundamentals',
+    'sql indexing tutorial',
+  ],
+})
 
 export default async function LearnHubPage() {
   const articles = await getAllFilesFrontMatter('learn')
 
+  const categoryCounts = new Map<string, number>()
+  for (const doc of articles) {
+    const cat = doc.category || 'Engineering'
+    categoryCounts.set(cat, (categoryCounts.get(cat) ?? 0) + 1)
+  }
+
   return (
     <div className="space-y-12">
-      {/* Title */}
-      <Section delay={0.05}>
-        <div className="space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-400 text-xs font-semibold">
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>Developer Curriculum</span>
-          </div>
-          <GradientHeading as="h1">Learning Hub</GradientHeading>
+      <header className="space-y-4">
+        <Breadcrumbs items={[{ name: 'Learning Hub', href: '/learn' }]} />
+        <div className="space-y-2 max-w-3xl">
+          <span className="text-xs text-primary font-semibold tracking-widest uppercase">
+            Pillar 03 • Engineering Guides
+          </span>
+          <GradientHeading as="h1" className="text-3xl sm:text-4xl">
+            Developer Learning Hub
+          </GradientHeading>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Evergreen documentation and structured learning paths built around deep technical concepts. We focus on teaching underlying patterns, mental models, and engineering trade-offs instead of superficial syntax lookups.
+            Production architecture deep dives, interactive sandboxes, and rapid knowledge quizzes built around real systems engineering.
           </p>
         </div>
-      </Section>
 
-      {/* Structured Tracks */}
-      <Section delay={0.12}>
-        <div className="space-y-6">
-          <div className="flex items-center gap-2">
-            <Milestone className="h-5 w-5 text-emerald-500" />
-            <h2 className="text-xl font-bold tracking-tight">Active Learning Tracks</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card className="border-emerald-500/10 bg-emerald-500/[0.02]">
-              <CardHeader className="space-y-2">
-                <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Track 01</span>
-                <CardTitle className="text-lg font-bold">Advanced React & Component Arch</CardTitle>
-                <CardDescription className="text-xs">
-                  Master reconciliation, fiber internals, custom hooks state pipelines, and concurrent features.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pt-2">
-                <Link href="/learn/react/state-management">
-                  <Button variant="secondary" size="sm" className="w-full text-xs">
-                    <span>Explore Track</span>
-                    <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="border-emerald-500/10 bg-emerald-500/[0.02]">
-              <CardHeader className="space-y-2">
-                <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Track 02</span>
-                <CardTitle className="text-lg font-bold">Distributed System Design</CardTitle>
-                <CardDescription className="text-xs">
-                  Learn load balancing, partition strategies, consensus mechanisms (Raft, Paxos), and local caching topologies.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pt-2">
-                <Link href="/learn/systems/scaling">
-                  <Button variant="secondary" size="sm" className="w-full text-xs">
-                    <span>Explore Track</span>
-                    <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          </div>
+        <div className="flex flex-wrap gap-3 pt-2">
+          <Link href="/learn/playground">
+            <Button size="sm" className="gap-1.5">
+              <Code2 className="h-4 w-4" aria-hidden="true" />
+              Open Code Playground
+            </Button>
+          </Link>
+          <Link href="/learn/quiz">
+            <Button variant="secondary" size="sm" className="gap-1.5">
+              <Sparkles className="h-4 w-4 text-amber-500" aria-hidden="true" />
+              Take Interactive Quiz
+            </Button>
+          </Link>
         </div>
-      </Section>
+      </header>
 
-      {/* All Articles List */}
-      <Section delay={0.2}>
-        <div className="space-y-6">
-          <h2 className="text-xl font-bold tracking-tight">All Guide Reference Documents</h2>
-          
-          <div className="flex flex-col gap-4">
-            {articles.length > 0 ? (
-              articles.map((article: any) => (
-                <Card key={article.slug} className="group hover:border-emerald-500/20">
-                  <Link href={`/learn/${article.slug}`}>
-                    <CardHeader className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                      <div className="space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold uppercase tracking-wider">
-                            {article.category || 'Guide'}
-                          </span>
-                          {article.difficulty && (
-                            <span className="text-[9px] px-2 py-0.5 rounded bg-secondary text-muted-foreground font-semibold">
-                              {article.difficulty}
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="text-base font-bold group-hover:text-primary transition-colors">
-                          {article.title}
-                        </h3>
-                        <p className="text-xs text-muted-foreground line-clamp-2">
-                          {article.description}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground shrink-0 self-end md:self-center font-mono">
-                        <Calendar className="h-3.5 w-3.5" />
-                        <span>{new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
-                      </div>
-                    </CardHeader>
-                  </Link>
-                </Card>
-              ))
-            ) : (
-              <div className="text-center p-12 border border-dashed border-border/60 rounded-xl text-muted-foreground">
-                No guides written yet. Check back soon!
-              </div>
-            )}
-          </div>
+      <section aria-labelledby="categories-summary" className="flex flex-wrap gap-2">
+        <h2 id="categories-summary" className="visually-hidden">
+          Guide Categories Summary
+        </h2>
+        {Array.from(categoryCounts.entries()).map(([category, count]) => (
+          <span
+            key={category}
+            className="text-xs px-3 py-1.5 rounded-full border border-border/60 bg-secondary/30 font-medium"
+          >
+            {category}: <strong>{count}</strong> {count === 1 ? 'Guide' : 'Guides'}
+          </span>
+        ))}
+      </section>
+
+      <section aria-labelledby="articles-heading" className="space-y-5">
+        <h2 id="articles-heading" className="text-xl font-bold tracking-tight flex items-center gap-2">
+          <BookOpen className="h-5 w-5 text-primary" aria-hidden="true" />
+          All Deep-Dive Guides ({articles.length})
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {articles.map((article) => (
+            <Link
+              key={article.slug}
+              href={`/learn/${article.slug}`}
+              className="group deferred-grid-item"
+            >
+              <Card className="h-full border-border/60 hover:border-primary/40 transition-colors flex flex-col justify-between">
+                <CardHeader className="pb-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                    <span className="text-primary uppercase tracking-wider">
+                      {article.category || 'Engineering'}
+                    </span>
+                    {article.readingTimeMinutes && (
+                      <span className="inline-flex items-center gap-1 text-muted-foreground">
+                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        {article.readingTimeMinutes} min
+                      </span>
+                    )}
+                  </div>
+                  <CardTitle className="text-base sm:text-lg group-hover:text-primary transition-colors pt-1">
+                    {article.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {article.description || article.summary}
+                  </p>
+                  <div className="flex items-center justify-between text-xs pt-2 border-t border-border/40 text-muted-foreground">
+                    <span>{article.difficulty || 'Intermediate'}</span>
+                    <span className="text-primary font-medium inline-flex items-center gap-1">
+                      Read Guide
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
         </div>
-      </Section>
+      </section>
+
+      <RelatedResources
+        topics={['react', 'nextjs', 'typescript', 'docker', 'security', 'performance']}
+        excludeHref="/learn"
+      />
     </div>
   )
 }

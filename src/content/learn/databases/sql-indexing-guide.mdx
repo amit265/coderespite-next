@@ -1,0 +1,55 @@
+---
+title: "SQL Indexing & Query Optimization Guide"
+description: "Understand B-Tree composite indexes, leftmost prefix selectivity, EXPLAIN ANALYZE diagnostics, and covering indexes for low-latency APIs."
+date: "2026-07-18"
+category: "Databases"
+difficulty: "Intermediate"
+tags: ["mongodb", "system-design", "nodejs"]
+topics: ["mongodb", "system-design", "performance"]
+---
+
+Unindexed full-table scans silently pass local development with 100 rows and collapse production APIs once tables pass 1,000,000 rows.
+
+## How B-Tree Indexes Accelerate Lookups
+
+A balanced B-Tree stores sorted key pointers in logarithmic depth (`O(log N)`), allowing PostgreSQL or MySQL to jump straight to matching heap pages without scanning every row sequentially.
+
+## Composite Indexes & the Leftmost Prefix Rule
+
+When creating a multi-column index, column order dictates which `WHERE` predicates can use it:
+
+```sql
+CREATE INDEX idx_orders_org_status_created
+ON orders (organization_id, status, created_at DESC);
+```
+
+- **Matches index:** `WHERE organization_id = 12 AND status = 'paid'`
+- **Matches index:** `WHERE organization_id = 12 AND status = 'paid' AND created_at > NOW() - INTERVAL '7 days'`
+- **Cannot efficiently use leading prefix:** `WHERE status = 'paid'` (skips `organization_id`)
+
+Put equality predicates first and range comparisons (`>`, `<`, `BETWEEN`) last, because range scans prevent B-Tree matching on trailing columns.
+
+## Verifying Plans with EXPLAIN ANALYZE
+
+Never guess index effectiveness—inspect actual runtime buffers and row estimates:
+
+```sql
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, total_cents, created_at
+FROM orders
+WHERE organization_id = 12 AND status = 'paid'
+ORDER BY created_at DESC
+LIMIT 25;
+```
+
+Watch out for high `Seq Scan` costs on large tables, huge mismatches between estimated vs actual rows (stale table statistics—run `ANALYZE`), and `Sort Method: external merge Disk` when `work_mem` is too small.
+
+## Covering Indexes (`INCLUDE`)
+
+Adding frequently selected columns via `INCLUDE` allows PostgreSQL to execute **Index-Only Scans** without touching underlying heap table blocks:
+
+```sql
+CREATE INDEX idx_orders_covering
+ON orders (organization_id, created_at DESC)
+INCLUDE (total_cents, status);
+```

@@ -1,99 +1,69 @@
-'use client'
+import { getTemplateMetadata } from '@/lib/seo-routes'
+import { TemplateShellWrapper } from '@/components/templates/TemplateShellWrapper'
+import { StaticTemplateViewer } from '@/components/templates/TemplateClients'
 
-import { useState } from 'react'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { GradientHeading } from '@/components/ui/GradientHeading'
-import { Section } from '@/components/motion/Section'
-import { FileCode, Check, Copy, ChevronLeft } from 'lucide-react'
-import Link from 'next/link'
+export const metadata = getTemplateMetadata('readme-template')
 
-const README_CONTENT = `# 🚀 Project Title
+const README_CONTENT = `# Project Name
 
-A brief, high-level description of what this application does and who it is for.
+> Crisp one-sentence description explaining what this project builds and who it helps.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](https://www.typescriptlang.org/)
 
----
+## Highlights
 
-## 🛠️ Features
-- **Modern Stack**: Structured using Next.js App Router and TypeScript.
-- **Responsive Layout**: Designed for mobile-first views and dark/light modes.
-- **Optimized Performance**: Highly optimized Core Web Vitals targets.
+- Fast local developer experience with strict TypeScript checks
+- Accessible UI primitives with zero third-party tracking bloat
+- Ready for production deployment on Vercel, Docker, or Node.js
 
----
+## Prerequisites
 
-## ⚙️ Installation
+- Node.js 20+
+- npm, pnpm, or yarn
 
-To restore required package dependencies on your local machine:
+## Quick Start
 
 \`\`\`bash
+# 1. Clone the repository
+git clone https://github.com/username/project-name.git
+cd project-name
+
+# 2. Install dependencies
 npm install
-\`\`\`
 
----
+# 3. Configure environment variables
+cp .env.example .env.local
 
-## ⚡ Quick Start
-
-Start the application compilation server inside local development mode:
-
-\`\`\`bash
+# 4. Start local development server
 npm run dev
 \`\`\`
+
+## Environment Variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| \`DATABASE_URL\` | Yes | PostgreSQL connection string |
+| \`NEXT_PUBLIC_SITE_URL\` | Yes | Canonical public URL |
+
+## Project Structure
+
+\`\`\`
+src/
+  app/         # Routes and server handlers
+  components/  # Reusable UI components
+  lib/         # Utilities, types, and schemas
+\`\`\`
+
+## License
+
+MIT — see [LICENSE](LICENSE) for full details.
 `
 
 export default function ReadmeTemplatePage() {
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(README_CONTENT)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch (_) {}
-  }
-
   return (
-    <div className="space-y-8">
-      {/* Back button */}
-      <Section delay={0.02}>
-        <Link href="/templates" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
-          <ChevronLeft className="h-3.5 w-3.5" />
-          Back to Templates
-        </Link>
-      </Section>
-
-      {/* Title */}
-      <Section delay={0.05}>
-        <div className="space-y-2">
-          <div className="text-xs text-primary font-semibold tracking-widest uppercase">Boilerplates: Documentation</div>
-          <GradientHeading as="h1" className="text-3xl sm:text-4xl">Standard README Blueprint</GradientHeading>
-          <p className="text-muted-foreground text-xs sm:text-sm">
-            Copy-ready professional Markdown README containing status badges, quick starts, and license details.
-          </p>
-        </div>
-      </Section>
-
-      {/* Preview */}
-      <Section delay={0.1}>
-        <Card className="flex flex-col">
-          <CardHeader className="flex flex-row items-center justify-between border-b border-border/40 py-2.5 bg-secondary/15">
-            <span className="text-xs font-semibold text-foreground/80 flex items-center gap-1.5 font-mono">
-              <FileCode className="h-3.5 w-3.5 text-violet-500" />
-              README.md
-            </span>
-            <Button variant="secondary" size="sm" className="h-7 text-xs px-2.5" onClick={handleCopy}>
-              {copied ? <Check className="h-3.5 w-3.5 mr-1 text-emerald-500" /> : <Copy className="h-3.5 w-3.5 mr-1" />}
-              {copied ? 'Copied' : 'Copy Template'}
-            </Button>
-          </CardHeader>
-          <CardContent className="p-4 bg-black/10">
-            <pre className="font-mono text-xs text-emerald-400 leading-relaxed overflow-x-auto whitespace-pre-wrap max-h-[460px]">
-              <code>{README_CONTENT}</code>
-            </pre>
-          </CardContent>
-        </Card>
-      </Section>
-    </div>
+    <TemplateShellWrapper slug="readme-template">
+      <StaticTemplateViewer slug="readme-template" filename="README.md" content={README_CONTENT} />
+    </TemplateShellWrapper>
   )
 }

@@ -1,106 +1,65 @@
-'use client'
+import { getTemplateMetadata } from '@/lib/seo-routes'
+import { TemplateShellWrapper } from '@/components/templates/TemplateShellWrapper'
+import { StaticTemplateViewer } from '@/components/templates/TemplateClients'
 
-import { useState } from 'react'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { GradientHeading } from '@/components/ui/GradientHeading'
-import { Section } from '@/components/motion/Section'
-import { FileCode, Check, Copy, ChevronLeft } from 'lucide-react'
-import Link from 'next/link'
+export const metadata = getTemplateMetadata('docker-compose')
 
-const DOCKER_CONTENT = `version: '3.8'
-
-services:
-  # Node.js Application server
-  web:
-    build: .
+const DOCKER_CONTENT = `services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
     ports:
       - "3000:3000"
     environment:
-      - NODE_ENV=development
-      - DATABASE_URL=postgresql://db_user:db_pass@postgres:5432/db_name
-      - REDIS_URL=redis://redis:6379
-    volumes:
-      - .:/usr/src/app
-      - /usr/src/app/node_modules
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/app_db
+      REDIS_URL: redis://redis:6379
     depends_on:
-      - postgres
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
 
-  # PostgreSQL Database container
-  postgres:
-    image: postgres:15-alpine
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
     environment:
-      - POSTGRES_USER=db_user
-      - POSTGRES_PASSWORD=db_pass
-      - POSTGRES_DB=db_name
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app_db
     ports:
       - "5432:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
-  # Redis Cache container
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
     ports:
       - "6379:6379"
+    volumes:
+      - redis_data:/data
 
 volumes:
-  pgdata:
+  postgres_data:
+  redis_data:
 `
 
 export default function DockerComposeTemplatePage() {
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(DOCKER_CONTENT)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch (_) {}
-  }
-
   return (
-    <div className="space-y-8">
-      {/* Back button */}
-      <Section delay={0.02}>
-        <Link href="/templates" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
-          <ChevronLeft className="h-3.5 w-3.5" />
-          Back to Templates
-        </Link>
-      </Section>
-
-      {/* Title */}
-      <Section delay={0.05}>
-        <div className="space-y-2">
-          <div className="text-xs text-primary font-semibold tracking-widest uppercase">Boilerplates: Containerization</div>
-          <GradientHeading as="h1" className="text-3xl sm:text-4xl">Docker Compose Node Stack</GradientHeading>
-          <p className="text-muted-foreground text-xs sm:text-sm">
-            Copy-ready local developer Docker Compose configuration linking Web App, Postgres DB, and Redis Cache containers.
-          </p>
-        </div>
-      </Section>
-
-      {/* Preview */}
-      <Section delay={0.1}>
-        <Card className="flex flex-col">
-          <CardHeader className="flex flex-row items-center justify-between border-b border-border/40 py-2.5 bg-secondary/15">
-            <span className="text-xs font-semibold text-foreground/80 flex items-center gap-1.5 font-mono">
-              <FileCode className="h-3.5 w-3.5 text-violet-500" />
-              docker-compose.yml
-            </span>
-            <Button variant="secondary" size="sm" className="h-7 text-xs px-2.5" onClick={handleCopy}>
-              {copied ? <Check className="h-3.5 w-3.5 mr-1 text-emerald-500" /> : <Copy className="h-3.5 w-3.5 mr-1" />}
-              {copied ? 'Copied' : 'Copy Template'}
-            </Button>
-          </CardHeader>
-          <CardContent className="p-4 bg-black/10">
-            <pre className="font-mono text-xs text-emerald-400 leading-relaxed overflow-x-auto whitespace-pre-wrap max-h-[460px]">
-              <code>{DOCKER_CONTENT}</code>
-            </pre>
-          </CardContent>
-        </Card>
-      </Section>
-    </div>
+    <TemplateShellWrapper slug="docker-compose">
+      <StaticTemplateViewer
+        slug="docker-compose"
+        filename="docker-compose.yml"
+        content={DOCKER_CONTENT}
+      />
+    </TemplateShellWrapper>
   )
 }

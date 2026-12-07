@@ -1,0 +1,54 @@
+---
+title: "Next.js App Router & Server Components Architecture"
+description: "Design scalable Next.js App Router applications using Server Components, slim Client islands, dynamic metadata, and zero-waterfall data fetching."
+date: "2026-07-16"
+category: "Architecture"
+difficulty: "Intermediate"
+tags: ["nextjs", "react", "typescript", "performance"]
+topics: ["nextjs", "react", "typescript", "performance", "seo"]
+---
+
+Modern Next.js App Router defaults to **React Server Components (RSC)** so your data layer, markdown parsers, and SEO schemas stay on the server without bloating browser JavaScript bundles.
+
+## Server Components vs Client Boundaries
+
+Keep route entry files (`page.tsx`) as Server Components whenever possible. Isolate browser state, click listeners, and `localStorage` access into focused leaf components marked with `'use client'`.
+
+```tsx
+// app/dashboard/page.tsx (Server Component)
+import { DashboardClient } from '@/components/DashboardClient'
+import { getInitialCatalog } from '@/lib/catalog'
+
+export default async function DashboardPage() {
+  const catalog = await getInitialCatalog()
+  return <DashboardClient items={catalog} />
+}
+```
+
+### Why Leaf Client Boundaries Matter
+
+1. Dependencies used only in Server Components (like `gray-matter` or database SDKs) never reach the browser bundle.
+2. Search crawlers receive complete semantic `<h1>`, canonical URLs, JSON-LD, and internal links in the initial HTTP response.
+3. Passing interactive components *below* shared Server shells avoids blocking Largest Contentful Paint (LCP) on hydration.
+
+## Preventing Request Waterfalls
+
+When loading independent datasets for a page or hub, launch fetches concurrently with `Promise.all` rather than awaiting sequentially:
+
+```ts
+const [learnDocs, debugDocs, topics] = await Promise.all([
+  getAllFilesFrontMatter('learn'),
+  getAllFilesFrontMatter('debug'),
+  getFeaturedTopics(),
+])
+```
+
+## Streaming & Suspense Fallbacks
+
+Wrap slow data widgets or URL search-param consumers (`useSearchParams`) inside `<Suspense>` boundaries so Next.js pre-renders static headers cleanly and avoids build-time dynamic bailout errors.
+
+## SEO Metadata Best Practices
+
+- Export static `metadata` or async `generateMetadata` directly in Server Components.
+- Always declare explicit canonical URLs via `alternates.canonical`.
+- Combine `SoftwareApplication`, `TechArticle`, and `BreadcrumbList` JSON-LD where appropriate.

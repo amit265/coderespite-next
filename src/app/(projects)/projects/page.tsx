@@ -1,26 +1,32 @@
 import fs from 'fs'
 import path from 'path'
-import { Section } from '@/components/motion/Section'
 import { ProjectList } from '@/components/projects/ProjectList'
-import { Metadata } from 'next'
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { GradientHeading } from '@/components/ui/GradientHeading'
+import { buildPageMetadata } from '@/lib/seo'
+import type { ProjectsData } from '@/lib/types'
 
-export const metadata: Metadata = {
-  title: 'Projects',
-  description: 'Narrative descriptions of projects I\'ve built, focusing on the why and what I learned.',
-}
+export const metadata = buildPageMetadata({
+  title: 'Projects Showcase — 80 Web, React, Next.js & Mobile Builds',
+  description:
+    'Browse 80 open-source web, React, Next.js, JavaScript, responsive CSS, and React Native mobile projects with live demos and GitHub source repositories.',
+  path: '/projects',
+  keywords: ['javascript projects', 'react projects', 'nextjs projects', 'open source portfolio'],
+})
 
 export default function ProjectsPage() {
   const dataPath = path.join(process.cwd(), 'data', 'projects.json')
-  const projectsData = JSON.parse(fs.readFileSync(dataPath, 'utf8'))
+  const projectsData = JSON.parse(fs.readFileSync(dataPath, 'utf8')) as ProjectsData
 
   return (
-    <div className="flex flex-col gap-12">
-      <Section>
-        <h1 className="font-bold text-3xl mb-8 tracking-tighter">Projects</h1>
-        <p className="prose prose-neutral dark:prose-invert mb-12">
-          From &apos;Hello World&apos; to the App Store. A digital paper trail of my evolution, one bug fix at a time.
+    <div className="flex flex-col gap-10">
+      <header className="space-y-4 max-w-3xl">
+        <Breadcrumbs items={[{ name: 'Projects', href: '/projects' }]} />
+        <GradientHeading as="h1">Projects Archive</GradientHeading>
+        <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+          From &apos;Hello World&apos; to published mobile apps — 80 interactive builds across React Native, Next.js, React, vanilla JavaScript, and responsive web design with live demos and source links.
         </p>
-      </Section>
+      </header>
 
       <ProjectList projectsData={projectsData} />
     </div>

@@ -1,0 +1,70 @@
+---
+title: "Solving Strict TypeScript Errors (TS2322 & TS7006)"
+description: "Diagnose and resolve TS2322 type assignment mismatches and TS7006 implicit any errors cleanly without falling back to unsafe type assertions."
+date: "2026-07-16"
+category: "TypeScript"
+difficulty: "Beginner"
+tags: ["typescript", "javascript", "react"]
+topics: ["typescript", "react", "nextjs"]
+---
+
+Strict TypeScript configurations flag implicit `any` bindings and narrowing gaps during compile time before invalid shapes break production runtime paths.
+
+## Symptoms
+
+- `error TS2322: Type 'string | undefined' is not assignable to type 'string'.`
+- `error TS7006: Parameter 'event' implicitly has an 'any' type.`
+- `error TS18046: 'err' is of type 'unknown'.`
+
+## Root Cause
+
+Enabling `"strict": true` (and `"noUncheckedIndexedAccess": true`) activates `strictNullChecks`, `noImplicitAny`, and `useUnknownInCatchVariables`. TypeScript refuses to guess nullable dictionary keys or caught exception structures automatically.
+
+## Quick Fix
+
+Narrow nullable values, explicitly type callback parameters, and narrow caught errors with `instanceof`:
+
+```ts
+// Fix TS18046 unknown catch error
+try {
+  await saveRecord()
+} catch (error) {
+  const message = error instanceof Error ? error.message : 'Unexpected failure'
+  console.error(message)
+}
+
+// Fix TS2322 with fallback or early return
+const item = items[0]
+if (!item) return null
+```
+
+## Deep Explanation
+
+Using `as any` or non-null assertions (`value!`) silences the compiler while leaving runtime crash vectors intact. Instead, narrow unions structurally:
+
+```ts
+interface ApiSuccess {
+  ok: true
+  data: string[]
+}
+
+interface ApiError {
+  ok: false
+  error: string
+}
+
+type ApiResult = ApiSuccess | ApiError
+
+function handleResult(res: ApiResult) {
+  if (!res.ok) {
+    return res.error
+  }
+  return res.data.join(', ')
+}
+```
+
+## Prevention
+
+1. Configure `"strict": true` from day one in [Mastering Strict TSConfig Options](/learn/typescript/tsconfig-guide).
+2. Enforce ESLint `@typescript-eslint/no-explicit-any` so unsafe bypasses fail CI checks immediately.
+3. Validate external JSON payloads at API boundaries before trusting domain types.

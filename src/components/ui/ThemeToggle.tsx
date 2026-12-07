@@ -2,33 +2,41 @@
 
 import { useTheme } from 'next-themes'
 import { Sun, Moon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
+
+const emptySubscribe = () => () => {}
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  // Prevent hydration mismatch
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  )
 
   if (!mounted) {
     return (
-      <div className="h-9 w-9 rounded-lg border border-border/40 bg-secondary/50" />
+      <div
+        aria-hidden="true"
+        className="h-9 w-9 rounded-lg border border-border/40 bg-secondary/50"
+      />
     )
   }
 
+  const isDark = resolvedTheme === 'dark'
+
   return (
     <button
-      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+      type="button"
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
       className="relative h-9 w-9 rounded-lg border border-border/40 bg-card hover:bg-secondary text-muted-foreground hover:text-foreground flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm active:scale-95"
-      aria-label="Toggle theme"
+      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-pressed={isDark}
     >
-      {resolvedTheme === 'dark' ? (
-        <Sun className="h-[18px] w-[18px] text-yellow-500 animate-spin-slow" />
+      {isDark ? (
+        <Sun className="h-[18px] w-[18px] text-yellow-500" aria-hidden="true" />
       ) : (
-        <Moon className="h-[18px] w-[18px] text-indigo-600" />
+        <Moon className="h-[18px] w-[18px] text-indigo-600" aria-hidden="true" />
       )}
     </button>
   )

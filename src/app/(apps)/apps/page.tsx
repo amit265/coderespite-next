@@ -1,67 +1,116 @@
 import fs from 'fs'
 import path from 'path'
-import { Section } from '@/components/motion/Section'
-import { ProjectCard } from '@/components/ui/ProjectCard'
 import Link from 'next/link'
+import { ProjectCard } from '@/components/ui/ProjectCard'
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { RelatedResources } from '@/components/seo/RelatedResources'
+import { Card } from '@/components/ui/Card'
+import { Button } from '@/components/ui/Button'
+import { GradientHeading } from '@/components/ui/GradientHeading'
+import { buildPageMetadata } from '@/lib/seo'
+import type { ProjectsData } from '@/lib/types'
+import { Smartphone, Sparkles, Flame, ArrowRight } from 'lucide-react'
+
+export const metadata = buildPageMetadata({
+  title: 'Mobile Apps Lab — CodeRespite iOS & Android Apps',
+  description:
+    'Explore Android and iOS apps built by CodeRespite & DestyaStudio, including the CodeRespite coding quiz & Meowgrammer AI tutor app.',
+  path: '/apps',
+  keywords: ['coderespite android app', 'coding quiz mobile app', 'react native expo apps'],
+})
 
 export default function AppsPage() {
   const dataPath = path.join(process.cwd(), 'data', 'projects.json')
-  const projectsData = JSON.parse(fs.readFileSync(dataPath, 'utf8'))
+  const projectsData = JSON.parse(fs.readFileSync(dataPath, 'utf8')) as ProjectsData
   const mobileApps = projectsData.mobile || []
 
-  // Split apps by status (Assuming your JSON has a 'status' or 'published' field)
-  const publishedApps = mobileApps.filter((app: any) => app.live !== null )
-  const workshopApps = mobileApps.filter((app: any) => app.live === null)
+  const publishedApps = mobileApps.filter((app) => app.live !== null)
+  const workshopApps = mobileApps.filter((app) => app.live === null)
 
   return (
-    <div className="flex flex-col gap-12">
-      <Section>
-        <h1 className="font-bold text-3xl mb-4 tracking-tighter">Mobile Lab</h1>
-        <p className="prose prose-neutral dark:prose-invert mb-8 text-muted-foreground">
-          My digital scratchpad. I build these apps to solve my own problems, then polish them enough to survive on your phone.
+    <div className="space-y-12">
+      <header className="space-y-4 max-w-3xl">
+        <Breadcrumbs items={[{ name: 'Mobile Apps', href: '/apps' }]} />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-500 text-xs font-semibold">
+          <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>iOS &amp; Android Mobile Lab</span>
+        </div>
+        <GradientHeading as="h1">Mobile Lab</GradientHeading>
+        <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+          Focused React Native &amp; Expo mobile apps designed to turn passive study into daily active-recall habits, party games, and practical utilities.
         </p>
-      </Section>
+      </header>
 
-      {/* --- Section 1: In the Workshop --- */}
-      <Section delay={0.1}>
-        <div className="flex items-center gap-2 mb-6">
-          <h2 className="font-semibold text-xl tracking-tight">Still Cooking</h2>
-          <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 text-[10px] font-bold uppercase tracking-wider border border-amber-500/20">
-            Active Builds
-          </span>
+      <Card className="p-6 border-violet-500/25 bg-gradient-to-br from-card/40 to-violet-500/5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-400">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <span>Flagship App — CodeRespite Mobile</span>
+            </div>
+            <h2 className="text-xl font-bold">
+              Spaced Repetition Flashcards + Meowgrammer AI Tutor
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Practice HTML, CSS, JavaScript, React, and tech interview concepts daily using Leitner Box flashcards, a GitHub-style study streak heatmap, and BYOK Groq Llama 3.3 AI study roadmaps.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.mindcraftlearning.coderespite"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button size="sm">
+                <Flame className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                <span>Get on Google Play</span>
+              </Button>
+            </a>
+            <Link href="/learn/quiz">
+              <Button variant="outline" size="sm">
+                <span>Try Web Quiz</span>
+                <ArrowRight className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            </Link>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {workshopApps.map((app: any) => (
-            <ProjectCard key={app.id} {...app} />
-          ))}
-          {workshopApps.length === 0 && (
-            <p className="text-sm text-muted-foreground italic">No active fires... for now.</p>
-          )}
-        </div>
-      </Section>
+      </Card>
 
-      {/* --- Section 2: Out in the Wild --- */}
-      <Section delay={0.2}>
-        <div className="flex items-center gap-2 mb-6">
-          <h2 className="font-semibold text-xl tracking-tight">In the Wild</h2>
-          <span className="px-2 py-0.5 rounded-full bg-green-500/10 text-green-500 text-[10px] font-bold uppercase tracking-wider border border-green-500/20">
+      {workshopApps.length > 0 && (
+        <section aria-labelledby="workshop-heading" className="space-y-6">
+          <div className="flex items-center gap-2">
+            <h2 id="workshop-heading" className="font-semibold text-xl tracking-tight">
+              Still Cooking
+            </h2>
+            <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 text-[10px] font-bold uppercase tracking-wider border border-amber-500/20">
+              Active Builds
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {workshopApps.map((app) => (
+              <ProjectCard key={app.id} {...app} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="published-heading" className="space-y-6">
+        <div className="flex items-center gap-2">
+          <h2 id="published-heading" className="font-semibold text-xl tracking-tight">
+            Published on App Stores
+          </h2>
+          <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-wider border border-emerald-500/20">
             {publishedApps.length} Apps Live
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {publishedApps.map((app: any) => (
+          {publishedApps.map((app) => (
             <ProjectCard key={app.id} {...app} />
           ))}
         </div>
-      </Section>
+      </section>
 
-      <Section delay={0.3}>
-        <div className="prose prose-neutral dark:prose-invert text-sm border-t border-muted pt-8">
-          <p>
-            Curious about the web side? Explore the <Link href="/projects" className="text-primary hover:underline font-medium">Full Projects Index</Link>.
-          </p>
-        </div>
-      </Section>
+      <RelatedResources topics={['react', 'ai-engineering']} excludeHref="/apps" />
     </div>
   )
 }

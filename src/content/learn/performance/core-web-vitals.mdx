@@ -1,0 +1,42 @@
+---
+title: "Core Web Vitals (LCP, INP, CLS) Field Optimization Guide"
+description: "Achieve instant page loads and green Core Web Vitals by fixing above-the-fold SSR rendering, main-thread scheduling, and layout reservations."
+date: "2026-07-20"
+category: "Performance"
+difficulty: "Intermediate"
+tags: ["performance", "seo", "nextjs", "css"]
+topics: ["performance", "seo", "nextjs", "css"]
+---
+
+Google Core Web Vitals directly influence organic search rankings and conversion rates across three measurable user-experience axes: **LCP**, **INP**, and **CLS**.
+
+## 1. Largest Contentful Paint (LCP ≤ 2.5s)
+
+LCP measures how quickly the primary hero headline or hero image becomes visible.
+
+- **Server-render critical copy cleanly:** Avoid mounting above-the-fold `<h1>` elements behind client-only loaders or JS animations initialized at `opacity: 0`.
+- **Self-host & preload typography:** `next/font/local` or `next/font/google` computes size-adjust metrics automatically to avoid slow render-blocking font requests.
+- **Lazy-load below-the-fold grids only:** Never put `loading="lazy"` on your hero image; use it exclusively for off-screen catalog cards and apply CSS `content-visibility: auto; contain-intrinsic-size: auto 340px` to long card grids.
+
+## 2. Interaction to Next Paint (INP ≤ 200ms)
+
+INP tracks responsiveness from user click/keypress to visual frame paint across the entire session lifecycle.
+
+```ts
+// Break up CPU-heavy client filtering or batch loops
+async function processInChunks<T>(items: T[], worker: (item: T) => void) {
+  for (let i = 0; i < items.length; i += 50) {
+    items.slice(i, i + 50).forEach(worker)
+    await new Promise((resolve) => setTimeout(resolve, 0))
+  }
+}
+```
+
+Debouncing heavyweight client parses and running cryptographic hashes with native Web Crypto (`crypto.subtle`) keeps UI feedback instantaneous.
+
+## 3. Cumulative Layout Shift (CLS ≤ 0.1)
+
+CLS catches jarring content jumps caused by unsized media or late-injected banners:
+
+- Always provide explicit `width` and `height` (or CSS `aspect-ratio`) on `<img>`, `<video>`, and skeleton placeholders.
+- Reserve modal backdrop scroll containment (`dialog:modal { overscroll-behavior: contain; }`) rather than mutating document body padding dynamically.

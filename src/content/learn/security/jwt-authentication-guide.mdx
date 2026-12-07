@@ -1,0 +1,47 @@
+---
+title: "REST & JWT Authentication Architecture Guide"
+description: "Implement stateless JWT verification safely using algorithm pinning, short TTLs, rotating refresh tokens, and HttpOnly cookie storage."
+date: "2026-07-19"
+category: "Security"
+difficulty: "Intermediate"
+tags: ["security", "nodejs", "nextjs"]
+topics: ["security", "nodejs", "nextjs"]
+---
+
+JSON Web Tokens (`header.payload.signature`) look deceptively simple, yet authentication bugs consistently appear when verification skips algorithm checks or stores tokens insecurely in browser storage.
+
+## Anatomy of a Verified Token
+
+1. **Header:** Specifies algorithm (`RS256` or `HS256`) and key ID (`kid`).
+2. **Payload:** Base64URL-encoded JSON claims (`sub`, `exp`, `iat`, `aud`). Remember: **Base64URL is encoding, not encryption**—never place passwords or private secrets in claims.
+3. **Signature:** Cryptographic HMAC or asymmetric signature verifying integrity.
+
+Inspect payloads locally using the [CodeRespite JWT Decoder](/tools/jwt-decoder) without transmitting tokens over the network.
+
+## Five Non-Negotiable Production Rules
+
+### 1. Pin Allowed Algorithms Explicitly
+
+Never pass user headers directly into a verifier without pinning the expected algorithm list:
+
+```ts
+import { jwtVerify } from 'jose'
+
+const { payload } = await jwtVerify(token, publicKey, {
+  algorithms: ['RS256'],
+  issuer: 'https://auth.example.com',
+  audience: 'api.example.com',
+})
+```
+
+### 2. Store Browser Session Tokens in HttpOnly Cookies
+
+Storing access tokens in `localStorage` exposes credentials to any malicious script injected via third-party dependencies or XSS. Prefer `HttpOnly; Secure; SameSite=Lax` cookies for web applications.
+
+### 3. Keep Access TTL Short (5–15 Minutes)
+
+Because stateless JWTs cannot easily be invalidated individually before `exp`, issue short-lived access tokens paired with opaque, single-use rotating refresh tokens tracked in Redis or PostgreSQL.
+
+### 4. Validate `exp`, `nbf`, `iss`, and `aud`
+
+Always enforce clock bounds and reject tokens minted for different microservices or staging issuers.

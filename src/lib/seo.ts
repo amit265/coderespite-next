@@ -1,13 +1,105 @@
+import type { Metadata } from 'next'
+
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://coderespite.in'
+const normalizedUrl = rawUrl.replace(/\/+$/, '')
+
 export const siteConfig = {
-  title: 'Code Respite',
-  description: 'A personal developer notebook, documenting learning, projects, and thoughts on software engineering.',
-  url: 'https://coderespite.in',
+  title: 'CodeRespite',
+  tagline: 'Developer Utilities, AI Workspace, Learning & Debug Hub',
+  description:
+    'A high-speed developer cockpit with 26+ offline browser utilities, 16 AI coding assistants, structured learning tracks, debugging manuals, templates, and productivity suites.',
+  url: normalizedUrl,
   author: 'Amit',
+  email: 'hello@coderespite.in',
   links: {
-    twitter: 'https://twitter.com/amit',
-    github: 'https://github.com/amit',
+    twitter: 'https://x.com/amit_265',
+    github: 'https://github.com/amit265',
+    playStore:
+      'https://play.google.com/store/apps/details?id=com.mindcraftlearning.coderespite',
   },
-  ogImage: 'https://coderespite.in/og-image.png',
+  ogImage: `${normalizedUrl}/og-image.png`,
 }
 
 export type SiteConfig = typeof siteConfig
+
+export interface PageMetadataInput {
+  title: string
+  description: string
+  path: string
+  keywords?: string[]
+  type?: 'website' | 'article'
+  publishedTime?: string
+  image?: string
+  noIndex?: boolean
+}
+
+export function absoluteUrl(path: string): string {
+  if (!path || path === '/') return siteConfig.url
+  const cleanPath = path.startsWith('/') ? path : `/${path}`
+  return `${siteConfig.url}${cleanPath}`
+}
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  keywords = [],
+  type = 'website',
+  publishedTime,
+  image,
+  noIndex = false,
+}: PageMetadataInput): Metadata {
+  const canonicalUrl = absoluteUrl(path)
+  const ogImg = image || siteConfig.ogImage
+
+  return {
+    title,
+    description,
+    keywords: [
+      ...keywords,
+      'CodeRespite',
+      'Developer Tools',
+      'Software Engineering',
+    ],
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    robots: noIndex
+      ? { index: false, follow: true }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-snippet': -1,
+            'max-image-preview': 'large',
+            'max-video-preview': -1,
+          },
+        },
+    openGraph: {
+      type,
+      locale: 'en_US',
+      url: canonicalUrl,
+      title: `${title} | ${siteConfig.title}`,
+      description,
+      siteName: siteConfig.title,
+      ...(publishedTime ? { publishedTime } : {}),
+      images: [
+        {
+          url: ogImg,
+          width: 1200,
+          height: 630,
+          alt: `${title} — ${siteConfig.title}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | ${siteConfig.title}`,
+      description,
+      images: [ogImg],
+      creator: '@amit_265',
+    },
+  }
+}

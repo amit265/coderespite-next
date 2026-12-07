@@ -1,138 +1,124 @@
 import Link from 'next/link'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { GradientHeading } from '@/components/ui/GradientHeading'
-import { Section } from '@/components/motion/Section'
+import { buildPageMetadata } from '@/lib/seo'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
-import { Bug, Calendar, ArrowRight, AlertOctagon, Terminal } from 'lucide-react'
-import { Metadata } from 'next'
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { RelatedResources } from '@/components/seo/RelatedResources'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { GradientHeading } from '@/components/ui/GradientHeading'
+import { ArrowRight, Bug, Clock, Sparkles } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
 
-export const metadata: Metadata = {
-  title: 'Debug Hub',
-  description: 'Find root causes, symptoms, and instant copy-ready code fixes for common developer compilation and runtime errors.',
-}
+export const metadata = buildPageMetadata({
+  title: 'Debug Hub — Production Error Solutions & Root-Cause Manuals',
+  description:
+    'Step-by-step troubleshooting guides for React hydration mismatches, Next.js DynamicServerError, TypeScript strict errors, CORS headers, npm ERESOLVE, and EADDRINUSE.',
+  path: '/debug',
+  keywords: [
+    'react hydration error fix',
+    'nextjs dynamic server error',
+    'cors policy block fix',
+    'npm eresolve dependency fix',
+  ],
+})
 
 export default async function DebugHubPage() {
-  const errors = await getAllFilesFrontMatter('debug')
+  const guides = await getAllFilesFrontMatter('debug')
+
+  const categoryCounts = new Map<string, number>()
+  for (const doc of guides) {
+    const cat = doc.category || 'Debugging'
+    categoryCounts.set(cat, (categoryCounts.get(cat) ?? 0) + 1)
+  }
 
   return (
     <div className="space-y-12">
-      {/* Title */}
-      <Section delay={0.05}>
-        <div className="space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-500/20 bg-rose-500/5 text-rose-400 text-xs font-semibold">
-            <Bug className="h-3.5 w-3.5" />
-            <span>Troubleshooting Engine</span>
-          </div>
-          <GradientHeading as="h1">Debug Hub</GradientHeading>
+      <header className="space-y-4">
+        <Breadcrumbs items={[{ name: 'Debug Hub', href: '/debug' }]} />
+        <div className="space-y-2 max-w-3xl">
+          <span className="text-xs text-primary font-semibold tracking-widest uppercase">
+            Pillar 04 • Troubleshooting Manuals
+          </span>
+          <GradientHeading as="h1" className="text-3xl sm:text-4xl">
+            Engineering Debug Hub
+          </GradientHeading>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Stop scrolling through forums for vague replies. Debug Hub maps common compilation errors, hydration mismatches, and configuration bugs directly to their root causes and verified prevention plans.
+            Root-cause analysis, minimal reproductions, and copy-ready fixes for stubborn frontend, Node.js, Next.js, and TypeScript errors.
           </p>
         </div>
-      </Section>
 
-      {/* Checklist Overview Categories */}
-      <Section delay={0.12}>
-        <div className="space-y-6">
-          <div className="flex items-center gap-2">
-            <AlertOctagon className="h-5 w-5 text-rose-500 animate-pulse" />
-            <h2 className="text-xl font-bold tracking-tight">Common Categories</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card className="border-rose-500/10 bg-rose-500/[0.01]">
-              <CardHeader className="space-y-1.5 p-5">
-                <span className="text-[10px] font-bold text-rose-400 uppercase tracking-widest font-mono">Next.js & SSR</span>
-                <CardTitle className="text-base font-bold">Hydration Mismatches</CardTitle>
-                <CardDescription className="text-xs">
-                  Troubleshoot HTML structure discrepancies and client timezone date differences.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="px-5 pb-5">
-                <Link href="/debug/react/hydration-error">
-                  <Button variant="outline" size="sm" className="w-full text-xs">
-                    <span>Explore (1 Fix)</span>
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="border-rose-500/10 bg-rose-500/[0.01]">
-              <CardHeader className="space-y-1.5 p-5">
-                <span className="text-[10px] font-bold text-rose-400 uppercase tracking-widest font-mono">Security</span>
-                <CardTitle className="text-base font-bold">CORS Mismatches</CardTitle>
-                <CardDescription className="text-xs">
-                  Inspect domain verification blocks, HTTP headers, preflight requests, and options payloads.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="px-5 pb-5">
-                <Link href="/debug/web/cors-policy">
-                  <Button variant="outline" size="sm" className="w-full text-xs">
-                    <span>Explore (1 Fix)</span>
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="border-rose-500/10 bg-rose-500/[0.01]">
-              <CardHeader className="space-y-1.5 p-5">
-                <span className="text-[10px] font-bold text-rose-400 uppercase tracking-widest font-mono">Package Managers</span>
-                <CardTitle className="text-base font-bold">NPM Dependency Conflicts</CardTitle>
-                <CardDescription className="text-xs">
-                  Resolve peer dependencies collisions, legacy-peer-deps flags, and broken cache hashes.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="px-5 pb-5">
-                <Link href="/debug/package-managers/npm-conflicts">
-                  <Button variant="outline" size="sm" className="w-full text-xs">
-                    <span>Explore (1 Fix)</span>
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          </div>
+        <div className="pt-2">
+          <Link href="/ai/bug-analyzer">
+            <Button variant="secondary" size="sm" className="gap-1.5">
+              <Sparkles className="h-4 w-4 text-amber-500" aria-hidden="true" />
+              Diagnose a Stack Trace with AI Debugger
+            </Button>
+          </Link>
         </div>
-      </Section>
+      </header>
 
-      {/* Errors List */}
-      <Section delay={0.2}>
-        <div className="space-y-6">
-          <h2 className="text-xl font-bold tracking-tight">Active Troubleshooting Reference Manuals</h2>
+      <section aria-labelledby="debug-categories" className="flex flex-wrap gap-2">
+        <h2 id="debug-categories" className="visually-hidden">
+          Debug Manual Categories
+        </h2>
+        {Array.from(categoryCounts.entries()).map(([category, count]) => (
+          <span
+            key={category}
+            className="text-xs px-3 py-1.5 rounded-full border border-border/60 bg-secondary/30 font-medium"
+          >
+            {category}: <strong>{count}</strong> {count === 1 ? 'Fix' : 'Fixes'}
+          </span>
+        ))}
+      </section>
 
-          <div className="flex flex-col gap-4">
-            {errors.length > 0 ? (
-              errors.map((error: any) => (
-                <Card key={error.slug} className="group hover:border-rose-500/20">
-                  <Link href={`/debug/${error.slug}`}>
-                    <CardHeader className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                      <div className="space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 font-bold uppercase tracking-wider font-mono">
-                            {error.category || 'Debug'}
-                          </span>
-                        </div>
-                        <h3 className="text-base font-bold group-hover:text-primary transition-colors">
-                          {error.title}
-                        </h3>
-                        <p className="text-xs text-muted-foreground line-clamp-2">
-                          {error.description}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground shrink-0 self-end md:self-center font-mono">
-                        <Calendar className="h-3.5 w-3.5" />
-                        <span>{new Date(error.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
-                      </div>
-                    </CardHeader>
-                  </Link>
-                </Card>
-              ))
-            ) : (
-              <div className="text-center p-12 border border-dashed border-border/60 rounded-xl text-muted-foreground">
-                No error reports filed yet. Keep hacking!
-              </div>
-            )}
-          </div>
+      <section aria-labelledby="guides-list" className="space-y-5">
+        <h2 id="guides-list" className="text-xl font-bold tracking-tight flex items-center gap-2">
+          <Bug className="h-5 w-5 text-red-500" aria-hidden="true" />
+          All Debugging Guides ({guides.length})
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {guides.map((guide) => (
+            <Link
+              key={guide.slug}
+              href={`/debug/${guide.slug}`}
+              className="group deferred-grid-item"
+            >
+              <Card className="h-full border-border/60 hover:border-primary/40 transition-colors flex flex-col justify-between">
+                <CardHeader className="pb-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                    <span className="text-red-500 uppercase tracking-wider">
+                      {guide.category || 'Debugging'}
+                    </span>
+                    {guide.readingTimeMinutes && (
+                      <span className="inline-flex items-center gap-1 text-muted-foreground">
+                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        {guide.readingTimeMinutes} min
+                      </span>
+                    )}
+                  </div>
+                  <CardTitle className="text-base sm:text-lg group-hover:text-primary transition-colors pt-1">
+                    {guide.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {guide.description || guide.summary}
+                  </p>
+                  <div className="flex items-center justify-between text-xs pt-2 border-t border-border/40 text-primary font-medium">
+                    <span>View Root Cause & Fix</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
         </div>
-      </Section>
+      </section>
+
+      <RelatedResources
+        topics={['react', 'nextjs', 'typescript', 'nodejs', 'security']}
+        excludeHref="/debug"
+      />
     </div>
   )
 }
