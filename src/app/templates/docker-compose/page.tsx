@@ -14,7 +14,7 @@ const DOCKER_CONTENT = `services:
       - "3000:3000"
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://postgres:postgres@db:5432/app_db
+      DATABASE_URL: postgresql://\${POSTGRES_USER:-app_user}:\${POSTGRES_PASSWORD}@db:5432/\${POSTGRES_DB:-app_db}
       REDIS_URL: redis://redis:6379
     depends_on:
       db:
@@ -26,15 +26,15 @@ const DOCKER_CONTENT = `services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: app_db
+      POSTGRES_USER: \${POSTGRES_USER:-app_user}
+      POSTGRES_PASSWORD: \${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: \${POSTGRES_DB:-app_db}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d app_db"]
+      test: ["CMD-SHELL", "pg_isready -U \${POSTGRES_USER:-app_user} -d \${POSTGRES_DB:-app_db}"]
       interval: 5s
       timeout: 5s
       retries: 5
