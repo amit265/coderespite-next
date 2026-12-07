@@ -103,7 +103,7 @@ export function SvgOptimizerClient() {
               readOnly
               value={result}
               placeholder="Optimized SVG output displays here..."
-              className="w-full h-full p-4 font-mono text-xs bg-transparent border-0 outline-none resize-none leading-relaxed text-emerald-400"
+              className="w-full h-full p-4 font-mono text-xs bg-transparent border-0 outline-none resize-none leading-relaxed text-emerald-700 dark:text-emerald-400"
               spellCheck={false}
             />
           </CardContent>

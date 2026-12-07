@@ -1,0 +1,35 @@
+---
+title: "REST vs GraphQL vs tRPC: Practical API Architecture Guide"
+description: "Choose cleanly between REST OpenAPI endpoints, GraphQL federated schemas, and end-to-end TypeScript tRPC routers for modern web apps."
+date: "2026-07-25"
+category: "Architecture"
+difficulty: "Intermediate"
+tags: ["typescript", "nodejs", "nextjs"]
+topics: ["typescript", "nodejs", "nextjs", "system-design"]
+---
+
+Selecting an API protocol impacts HTTP caching, schema validation, client bundle overhead, and onboarding velocity for both first-party apps and external integrators.
+
+## Protocol Tradeoff Matrix
+
+| Dimension | REST + OpenAPI 3.1 | GraphQL | tRPC |
+| --- | --- | --- | --- |
+| **HTTP / CDN Caching** | Native (`GET`, `ETag`, `Cache-Control`) | Harder (`POST` by default; needs persisted queries) | Supported on GET queries |
+| **Multi-Language Public Consumers** | Best universal standard | Strong with tooling | TypeScript monorepos only |
+| **Type Safety Effort** | Generated via OpenAPI codegen | GraphQL Codegen build step | Zero-codegen instant TS inference |
+| **Over/Under-Fetching** | Requires tailored view endpoints | Client picks exact fields | Exact server return type per procedure |
+
+## When to Pick Each Architecture
+
+### Pick REST + OpenAPI When:
+- External third parties, mobile teams, or webhooks integrate with your API.
+- Edge CDN caching (`GET /api/products`) directly cuts database origin load.
+- Use our [REST API Markdown Schema Builder](/templates/api-docs) or [AI API Doc Builder](/ai/api-docs) to keep endpoints documented automatically.
+
+### Pick tRPC When:
+- Frontend (Next.js / React) and Backend (Node.js / Zod) share one TypeScript monorepo.
+- You want compile-time autocomplete from server route definitions directly into React components.
+
+### Pick GraphQL When:
+- Large multi-team products compose disparate domain microservices behind one unified client schema graph.
+- Guard production GraphQL endpoints with **query depth limits**, **cost analysis**, and **persisted query allowlists** to stop nested DoS queries.

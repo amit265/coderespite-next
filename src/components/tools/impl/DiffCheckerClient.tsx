@@ -109,8 +109,8 @@ export function DiffCheckerClient() {
           <CardHeader className="py-2.5 px-4 border-b border-border/40 bg-secondary/20 flex flex-row items-center justify-between text-xs font-mono">
             <span>DIFF_RESULT</span>
             <div className="flex gap-3">
-              <span className="text-emerald-400">+{addedCount} added</span>
-              <span className="text-rose-400">-{removedCount} removed</span>
+              <span className="text-emerald-700 dark:text-emerald-400">+{addedCount} added</span>
+              <span className="text-rose-700 dark:text-rose-400">-{removedCount} removed</span>
             </div>
           </CardHeader>
           <CardContent className="p-0 overflow-x-auto font-mono text-xs">
@@ -119,9 +119,9 @@ export function DiffCheckerClient() {
                 key={idx}
                 className={`flex items-stretch border-b border-border/10 ${
                   row.type === 'added'
-                    ? 'bg-emerald-500/10 text-emerald-300'
+                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                     : row.type === 'removed'
-                    ? 'bg-rose-500/10 text-rose-300'
+                    ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300'
                     : 'text-muted-foreground'
                 }`}
               >

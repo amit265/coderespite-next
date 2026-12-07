@@ -470,7 +470,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
   {
     slug: 'hash-generator',
     href: '/tools/hash-generator',
-    title: 'Cryptographic Hash Generator (MD5, SHA-1, SHA-256, SHA-512)',
+    title: 'Hash Generator — MD5, SHA-1, SHA-256 & SHA-512',
     shortTitle: 'Hash Generator',
     description:
       'Compute real RFC 1321 MD5, SHA-1, SHA-256, and SHA-512 digests locally in your browser.',
@@ -618,7 +618,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
     description:
       'Write HTML markup and CSS styles side-by-side inside a sandboxed instant preview frame.',
     metaDescription:
-      'Test and prototype HTML and CSS live in a sandboxed iframe previewer directly inside your browser.',
+      'Test HTML5 and CSS Grid/Flexbox layouts live inside a secure, isolated iframe previewer directly in your browser with zero setup or account needed.',
     category: 'Web & CSS',
     topics: ['css', 'react', 'performance'],
     keywords: ['html preview online', 'html css editor', 'live html renderer'],
@@ -829,7 +829,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
     description:
       'Build valid Schema.org JSON-LD structured data (TechArticle, SoftwareApplication, FAQPage) for rich SERP snippets.',
     metaDescription:
-      'Generate Schema.org JSON-LD scripts for TechArticle, SoftwareApplication, and FAQPage to earn Google rich results.',
+      'Generate valid Schema.org JSON-LD scripts for TechArticle, SoftwareApplication, and FAQPage snippets to unlock rich Google search results.',
     category: 'SEO & Sitemaps',
     topics: ['seo', 'nextjs'],
     keywords: ['json-ld generator', 'schema markup generator', 'structured data seo'],

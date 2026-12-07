@@ -1,0 +1,43 @@
+---
+title: "WCAG 2.2 Developer Accessibility & Keyboard Checklist"
+description: "Ship keyboard-navigable interfaces, native <dialog> modals, skip links, semantic landmarks, and AA contrast cleanly across light and dark modes."
+date: "2026-07-30"
+category: "Frontend"
+difficulty: "Intermediate"
+tags: ["css", "react", "seo", "performance"]
+topics: ["css", "react", "seo", "performance"]
+---
+
+Accessibility errors rarely require complex ARIA overrides—most issues stem from `<div onClick>` controls, missing `<label>` associations, invisible focus rings, and low-contrast pastel text in light mode.
+
+## Five High-Impact Engineering Checks
+
+### 1. Semantic Landmarks & Skip Links
+
+Wrap global page shells cleanly inside a single `<header>`, named `<nav aria-label="...">`, single `<main id="main-content" tabIndex={-1}>`, and `<footer>`, preceded by a visually hidden skip link revealed on `:focus`:
+
+```css
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+}
+```
+
+### 2. Native Buttons & Links (No Clickable Divs)
+
+- Actions (`Open Modal`, `Copy`, `Toggle Theme`) belong on native `<button type="button">`.
+- Route transitions belong on `<a href>` / Next.js `<Link>`.
+
+### 3. Native `<dialog>` Over Custom `div` Overlays
+
+Call `.showModal()` on native `<dialog>` elements so browser Escape-key dismissal, top-layer stacking, and background inertness work natively without `role="dialog"` hacks or `overflow: hidden` scroll jumps.
+
+### 4. Dual-Theme Color Contrast (>= 4.5:1 AA)
+
+Avoid reusing dark-mode pastel shades (`text-emerald-400`, `text-violet-400`) on light surfaces—always test combinations (`text-emerald-700 dark:text-emerald-400`) in the [WCAG Color Picker](/tools/color-picker) or run automated checks in our [AI WCAG Accessibility Auditor](/ai/accessibility).
+
+### 5. Button Accordions Instead of Headings in `<summary>`
+
+Because browsers expose `<summary>` as a button role stripping child heading semantics, implement accessible FAQ accordions with heading-wrapped buttons (`<h3><button aria-expanded={open} aria-controls={panelId}>...</button></h3>`).

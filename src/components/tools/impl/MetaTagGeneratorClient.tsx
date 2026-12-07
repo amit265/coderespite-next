@@ -83,7 +83,7 @@ export function MetaTagGeneratorClient() {
             <div className="space-y-1">
               <div className="flex justify-between text-[10px] font-bold uppercase text-muted-foreground">
                 <label htmlFor="meta-title">Meta Title</label>
-                <span className={params.title.length > 60 ? 'text-amber-400' : 'text-emerald-400'}>
+                <span className={params.title.length > 60 ? 'text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}>
                   {params.title.length}/60 chars
                 </span>
               </div>
@@ -99,7 +99,7 @@ export function MetaTagGeneratorClient() {
             <div className="space-y-1">
               <div className="flex justify-between text-[10px] font-bold uppercase text-muted-foreground">
                 <label htmlFor="meta-desc">Meta Description</label>
-                <span className={params.description.length > 160 ? 'text-amber-400' : 'text-emerald-400'}>
+                <span className={params.description.length > 160 ? 'text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}>
                   {params.description.length}/160 chars
                 </span>
               </div>
@@ -147,7 +147,7 @@ export function MetaTagGeneratorClient() {
           </div>
           <div className="space-y-1">
             <div className="text-xs text-emerald-500 font-mono truncate">{params.url || 'https://coderespite.in'}</div>
-            <div className="text-base font-semibold text-blue-400 truncate">
+            <div className="text-base font-semibold text-blue-700 dark:text-blue-400 truncate">
               {params.title || 'Page Title Preview'}
             </div>
             <p className="text-xs text-muted-foreground line-clamp-2">
@@ -168,7 +168,7 @@ export function MetaTagGeneratorClient() {
             </Button>
           </CardHeader>
           <CardContent className="p-4 bg-black/10">
-            <pre className="font-mono text-xs text-emerald-400 leading-relaxed overflow-x-auto whitespace-pre-wrap">
+            <pre className="font-mono text-xs text-emerald-700 dark:text-emerald-400 leading-relaxed overflow-x-auto whitespace-pre-wrap">
               <code>{output}</code>
             </pre>
           </CardContent>

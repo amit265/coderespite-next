@@ -4,6 +4,7 @@ import { RelatedResources } from '@/components/seo/RelatedResources'
 import {
   JsonLd,
   buildFaqSchema,
+  buildHowToSchema,
   buildSoftwareAppSchema,
 } from '@/components/seo/JsonLd'
 import { GradientHeading } from '@/components/ui/GradientHeading'
@@ -49,6 +50,11 @@ export function ToolPageShell({
   children,
 }: ToolPageShellProps) {
   const faqSchema = buildFaqSchema(faqs)
+  const howToSchema = buildHowToSchema({
+    name: title,
+    description,
+    steps: howToUse,
+  })
 
   return (
     <div className="space-y-10">
@@ -60,6 +66,7 @@ export function ToolPageShell({
           category: appCategory,
         })}
       />
+      {howToSchema && <JsonLd data={howToSchema} />}
       {faqSchema && <JsonLd data={faqSchema} />}
       <HistoryTracker title={title} href={path} />
 
@@ -131,7 +138,7 @@ export function ToolPageShell({
                           <code>{ex.input}</code>
                         </pre>
                         {ex.output && (
-                          <pre className="font-mono text-xs text-emerald-400 bg-secondary/40 p-2.5 rounded overflow-x-auto">
+                          <pre className="font-mono text-xs text-emerald-700 dark:text-emerald-400 bg-secondary/40 p-2.5 rounded overflow-x-auto">
                             <code>{ex.output}</code>
                           </pre>
                         )}

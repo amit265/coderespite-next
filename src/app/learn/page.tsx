@@ -3,13 +3,14 @@ import { buildPageMetadata } from '@/lib/seo'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { RelatedResources } from '@/components/seo/RelatedResources'
+import { JsonLd, buildCollectionSchema } from '@/components/seo/JsonLd'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { GradientHeading } from '@/components/ui/GradientHeading'
 import { ArrowRight, BookOpen, Clock, Code2, Sparkles } from 'lucide-react'
 
 export const metadata = buildPageMetadata({
-  title: 'Engineering Learning Hub — Guides, Playground & Quizzes',
+  title: 'Learning Hub — Dev Guides, Sandbox & Quizzes',
   description:
     'In-depth software engineering guides covering React, Next.js App Router, TypeScript, Docker containers, PostgreSQL indexing, JWT auth, and Core Web Vitals.',
   path: '/learn',
@@ -32,6 +33,14 @@ export default async function LearnHubPage() {
 
   return (
     <div className="space-y-12">
+      <JsonLd
+        data={buildCollectionSchema({
+          title: 'CodeRespite Engineering Learning Hub',
+          description: 'Deep technical tutorials, interactive code sandbox, and developer quizzes.',
+          path: '/learn',
+          items: articles.map((a) => ({ name: a.title, href: `/learn/${a.slug}` })),
+        })}
+      />
       <header className="space-y-4">
         <Breadcrumbs items={[{ name: 'Learning Hub', href: '/learn' }]} />
         <div className="space-y-2 max-w-3xl">

@@ -210,7 +210,7 @@ export function ImageCompressorClient() {
                   </>
                 ) : (
                   <>
-                    <Play className="mr-2 h-4 w-4 text-emerald-400" aria-hidden="true" />
+                    <Play className="mr-2 h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
                     Compress Image Locally
                   </>
                 )}
@@ -240,7 +240,7 @@ export function ImageCompressorClient() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={compressedSrc} alt="Compressed preview" className="max-h-[220px] object-contain" />
               </div>
-              <div className="p-3 rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 text-xs font-mono text-center">
+              <div className="p-3 rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-mono text-center">
                 Output: {formatBytes(compressedBytes)} — Saved {savedPercent}%
               </div>
             </div>

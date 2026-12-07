@@ -1,0 +1,52 @@
+---
+title: "Fixing JavaScript Heap Out of Memory in Node.js & Next.js"
+description: "Resolve FATAL ERROR JavaScript heap out of memory during Next.js builds, Webpack bundling, or large Node.js ETL streams."
+date: "2026-07-21"
+category: "Node.js"
+difficulty: "Intermediate"
+tags: ["nodejs", "nextjs", "performance"]
+topics: ["nodejs", "nextjs", "performance"]
+---
+
+V8 caps default heap allocations per Node.js process (typically around 2 GB to 4 GB on 64-bit hosts). Heavy monorepo builds or reading massive JSON/CSV payloads into memory at once triggers an immediate process crash.
+
+## Symptoms
+
+```text
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+```
+
+## Root Cause
+
+Either your TypeScript/bundler worker requires slightly more memory headroom during compilation, OR application code holds unbounded arrays, source maps, or unclosed file streams simultaneously in RAM.
+
+## Quick Fix
+
+Increase V8 max old-space memory via `NODE_OPTIONS` in build scripts while inspecting for real leaks:
+
+```bash
+NODE_OPTIONS="--max-old-space-size=4096" npm run build
+```
+
+For production Node.js HTTP services, never rely on bumping heap size indefinitely—switch large file or database exports to bounded streams:
+
+```ts
+import { pipeline } from 'node:stream/promises'
+import fs from 'node:fs'
+
+await pipeline(
+  fs.createReadStream('large-export.ndjson'),
+  transformStream,
+  fs.createWriteStream('processed.ndjson')
+)
+```
+
+## Deep Explanation
+
+In Next.js and TypeScript monorepos, peak memory spikes happen when barrel files (`index.ts`) re-export hundreds of icons or client modules unnecessarily. Import specific modules cleanly, remove unused animation libraries, and profile active heap snapshots with `node --inspect` + Chrome DevTools Memory tab when leak growth continues linearly across requests.
+
+## Prevention
+
+1. Use `stream.pipeline()` instead of buffering multi-megabyte files with `fs.readFileSync`.
+2. Eliminate wildcard barrel re-exports in UI component directories.
+3. Monitor RSS memory in production containers alongside explicit Node Docker memory limits.

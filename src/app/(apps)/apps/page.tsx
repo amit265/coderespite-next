@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ProjectCard } from '@/components/ui/ProjectCard'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { RelatedResources } from '@/components/seo/RelatedResources'
+import { JsonLd, buildSoftwareAppSchema } from '@/components/seo/JsonLd'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { GradientHeading } from '@/components/ui/GradientHeading'
@@ -29,9 +30,18 @@ export default function AppsPage() {
 
   return (
     <div className="space-y-12">
+      <JsonLd
+        data={buildSoftwareAppSchema({
+          name: 'CodeRespite Mobile — Coding Quiz & AI Tutor',
+          description:
+            'Practice HTML, CSS, JavaScript, React, and interview flashcards with daily study streaks and BYOK Groq Llama 3.3 roadmaps.',
+          path: '/apps',
+          category: 'MobileApplication',
+        })}
+      />
       <header className="space-y-4 max-w-3xl">
         <Breadcrumbs items={[{ name: 'Mobile Apps', href: '/apps' }]} />
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-500 text-xs font-semibold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
           <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
           <span>iOS &amp; Android Mobile Lab</span>
         </div>
@@ -44,7 +54,7 @@ export default function AppsPage() {
       <Card className="p-6 border-violet-500/25 bg-gradient-to-br from-card/40 to-violet-500/5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-400">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-700 dark:text-violet-400">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               <span>Flagship App — CodeRespite Mobile</span>
             </div>

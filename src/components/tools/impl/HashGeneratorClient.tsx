@@ -101,7 +101,7 @@ export function HashGeneratorClient() {
           <Card key={item.key} className="border-border/40 bg-card/60">
             <CardHeader className="py-2.5 border-b border-border/40 bg-secondary/15 flex flex-row items-center justify-between">
               <span className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase font-mono flex items-center gap-1.5">
-                <Key className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
+                <Key className="h-3.5 w-3.5 text-violet-700 dark:text-violet-400" aria-hidden="true" />
                 {item.label}
               </span>
               <Button variant="secondary" size="sm" className="h-6 text-[10px] px-2.5" onClick={() => void handleCopy(item.val, item.key)}>
@@ -110,7 +110,7 @@ export function HashGeneratorClient() {
               </Button>
             </CardHeader>
             <CardContent className="p-4">
-              <div className="font-mono text-xs text-emerald-400 break-all select-all leading-relaxed">
+              <div className="font-mono text-xs text-emerald-700 dark:text-emerald-400 break-all select-all leading-relaxed">
                 {item.val}
               </div>
             </CardContent>

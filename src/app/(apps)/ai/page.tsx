@@ -3,6 +3,7 @@ import { Sparkles, ArrowRight } from 'lucide-react'
 import { GradientHeading } from '@/components/ui/GradientHeading'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { RelatedResources } from '@/components/seo/RelatedResources'
+import { JsonLd, buildCollectionSchema } from '@/components/seo/JsonLd'
 import { AICatalogClient } from '@/components/ai/AICatalogClient'
 import { Card } from '@/components/ui/Card'
 import { buildPageMetadata } from '@/lib/seo'
@@ -22,9 +23,18 @@ export default function AIHubPage() {
 
   return (
     <div className="space-y-12">
+      <JsonLd
+        data={buildCollectionSchema({
+          title: 'AI Workspace — 16 Specialized Coding & Career Assistants',
+          description:
+            'Context-tuned engineering assistants for code explanations, OpenAPI docs, Jest/PyTest generation, and security audits.',
+          path: '/ai',
+          items: AI_REGISTRY.map((a) => ({ name: a.title, href: a.href })),
+        })}
+      />
       <header className="space-y-4 max-w-3xl">
         <Breadcrumbs items={[{ name: 'AI Workspace', href: '/ai' }]} />
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-semibold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-700 dark:text-violet-400 text-xs font-semibold">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{AI_REGISTRY.length} Specialized AI Assistants (Groq Llama 3.3 + BYOK)</span>
         </div>

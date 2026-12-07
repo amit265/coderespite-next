@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/Button'
 import { GradientHeading } from '@/components/ui/GradientHeading'
 import { HeroSearchButton } from '@/components/workspace/HeroSearchButton'
-import { JsonLd, buildWebsiteSchema } from '@/components/seo/JsonLd'
+import { JsonLd, buildOrganizationSchema, buildWebsiteSchema } from '@/components/seo/JsonLd'
 import { buildPageMetadata } from '@/lib/seo'
 import { TOOLS_REGISTRY } from '@/lib/data/tools-data'
 import { AI_REGISTRY } from '@/lib/data/ai-data'
@@ -24,10 +24,11 @@ import {
 } from 'lucide-react'
 
 export const metadata = buildPageMetadata({
-  title: 'CodeRespite — Developer Utilities, AI Workspace, Learning & Debug Hub',
+  title: 'CodeRespite — Offline Dev Tools, AI Assistants & Guides',
   description:
     'Free offline browser developer tools (JSON, JWT, Regex, QR, MD5), 16 AI coding assistants, PDF & Converter suites, structured learning guides, and debugging manuals.',
   path: '/',
+  absoluteTitle: true,
   keywords: [
     'online developer tools',
     'json formatter',
@@ -37,6 +38,17 @@ export const metadata = buildPageMetadata({
     'coding interview prep',
   ],
 })
+
+const QUICK_LAUNCH_LINKS = [
+  { label: 'JSON Formatter', href: '/tools/json-formatter' },
+  { label: 'JWT Decoder', href: '/tools/jwt-decoder' },
+  { label: 'Regex Tester', href: '/tools/regex-tester' },
+  { label: 'Diff Checker', href: '/tools/diff-checker' },
+  { label: 'Merge PDF', href: '/pdftoolkit/tools/merge-pdf' },
+  { label: 'Unit Converter', href: '/converter-hub' },
+  { label: 'Compound Interest', href: '/finance-calculator-hub/calculators/compound-interest' },
+  { label: 'AI Code Explainer', href: '/ai/code-explainer' },
+]
 
 export default async function HomePage() {
   const [learnDocs, debugDocs] = await Promise.all([
@@ -54,7 +66,7 @@ export default async function HomePage() {
         'Supercharge engineering cycles with 16 specialized AI assistants for code review, SQL queries, unit tests, and security audits.',
       href: '/ai',
       icon: Sparkles,
-      color: 'text-violet-500 bg-violet-500/10 border-violet-500/20',
+      color: 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20',
       tag: 'AI Tools',
       stats: `${AI_REGISTRY.length} Assistants`,
     },
@@ -64,7 +76,7 @@ export default async function HomePage() {
         'Zero-latency, privacy-first browser tools: format JSON, decode & verify JWTs, test regex, generate QR SVGs, and compress images.',
       href: '/tools',
       icon: Wrench,
-      color: 'text-blue-500 bg-blue-500/10 border-blue-500/20',
+      color: 'text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20',
       tag: 'Utilities',
       stats: `${TOOLS_REGISTRY.length} Tools`,
     },
@@ -74,7 +86,7 @@ export default async function HomePage() {
         'Structured technical guides, interactive HTML/CSS/JS playground, and active-recall developer quizzes.',
       href: '/learn',
       icon: BookOpen,
-      color: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20',
+      color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
       tag: 'Guides',
       stats: `${learnDocs.length} Deep Guides`,
     },
@@ -84,7 +96,7 @@ export default async function HomePage() {
         'Verified root causes, symptoms, and copy-ready fixes for hydration mismatches, CORS blocks, NPM conflicts, and runtime errors.',
       href: '/debug',
       icon: Bug,
-      color: 'text-rose-500 bg-rose-500/10 border-rose-500/20',
+      color: 'text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20',
       tag: 'Troubleshoot',
       stats: `${debugDocs.length} Manuals`,
     },
@@ -93,10 +105,11 @@ export default async function HomePage() {
   return (
     <div className="space-y-16">
       <JsonLd data={buildWebsiteSchema()} />
+      <JsonLd data={buildOrganizationSchema()} />
 
       {/* Hero Section (SSR-rendered immediately for strong LCP) */}
       <section className="text-center space-y-6 max-w-3xl mx-auto py-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-semibold tracking-wide">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-700 dark:text-violet-400 text-xs font-semibold tracking-wide">
           <Sparkles className="h-3 w-3" aria-hidden="true" />
           <span>CodeRespite Developer Ecosystem</span>
         </div>
@@ -112,8 +125,19 @@ export default async function HomePage() {
           The developer&apos;s high-speed cockpit: {TOOLS_REGISTRY.length} offline browser utilities, {AI_REGISTRY.length} AI coding assistants, {PROXIED_HUBS.length} specialized productivity suites, and structured engineering manuals.
         </p>
 
-        <div className="pt-2 max-w-xl mx-auto">
+        <div className="pt-2 max-w-xl mx-auto space-y-4">
           <HeroSearchButton />
+          <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Popular quick launch utilities">
+            {QUICK_LAUNCH_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-xs px-2.5 py-1 rounded-full border border-border/60 bg-secondary/40 hover:border-primary/40 hover:text-primary transition-colors font-medium"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -197,27 +221,41 @@ export default async function HomePage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {PROXIED_HUBS.map((suite) => (
-            <Link key={suite.href} href={suite.href} className="group block h-full">
-              <Card className="h-full p-5 flex flex-col justify-between hover:border-primary/40">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                      {suite.badge}
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all"
-                      aria-hidden="true"
-                    />
-                  </div>
+            <Card key={suite.href} className="h-full p-5 flex flex-col justify-between gap-4 hover:border-primary/40">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                    {suite.badge}
+                  </span>
+                  <Link
+                    href={suite.href}
+                    aria-label={`Open ${suite.title}`}
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+                <Link href={suite.href} className="block group">
                   <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
                     {suite.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {suite.description}
-                  </p>
-                </div>
-              </Card>
-            </Link>
+                </Link>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  {suite.description}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border/40">
+                {suite.subLinks.slice(0, 4).map((sub) => (
+                  <Link
+                    key={sub.href}
+                    href={sub.href}
+                    className="text-[11px] px-2 py-0.5 rounded bg-secondary/60 hover:bg-primary/10 hover:text-primary transition-colors font-medium"
+                  >
+                    {sub.title}
+                  </Link>
+                ))}
+              </div>
+            </Card>
           ))}
         </div>
       </section>
@@ -351,7 +389,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="p-6 bg-black/60 border-t lg:border-t-0 lg:border-l border-border/40 font-mono text-xs text-muted-foreground space-y-4 lg:col-span-2 flex flex-col justify-between">
+            <div className="p-6 bg-slate-950 border-t lg:border-t-0 lg:border-l border-border/40 font-mono text-xs text-slate-300 space-y-4 lg:col-span-2 flex flex-col justify-between">
               <div className="flex items-center justify-between border-b border-border/20 pb-3">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
                   <div className="h-2.5 w-2.5 rounded-full bg-rose-500" />

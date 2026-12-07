@@ -213,7 +213,7 @@ export function DashboardClient() {
 
             <div className="space-y-1.5 pt-2 border-t border-border/40">
               <label htmlFor="pref-groq" className="text-muted-foreground font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <Key className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
+                <Key className="h-3.5 w-3.5 text-violet-700 dark:text-violet-400" aria-hidden="true" />
                 Groq API Key (Optional BYOK)
               </label>
               <input
@@ -232,7 +232,7 @@ export function DashboardClient() {
             <Button onClick={handleSavePrefs} size="sm" className="w-full">
               {savedNotice ? (
                 <>
-                  <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                  <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-500 dark:text-emerald-300" aria-hidden="true" />
                   <span>Preferences Saved</span>
                 </>
               ) : (

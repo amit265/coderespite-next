@@ -41,6 +41,31 @@ export function buildWebsiteSchema(): Record<string, unknown> {
   }
 }
 
+export function buildOrganizationSchema(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteConfig.title,
+    url: siteConfig.url,
+    description: siteConfig.description,
+    email: siteConfig.email,
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl('/icon-512.png'),
+    },
+    founder: {
+      '@type': 'Person',
+      name: siteConfig.author,
+      url: absoluteUrl('/about'),
+    },
+    sameAs: [
+      siteConfig.links.github,
+      siteConfig.links.twitter,
+      siteConfig.links.playStore,
+    ],
+  }
+}
+
 export function buildBreadcrumbSchema(
   items: Array<{ name: string; href: string }>
 ): Record<string, unknown> {
@@ -83,7 +108,61 @@ export function buildSoftwareAppSchema({
     author: {
       '@type': 'Person',
       name: siteConfig.author,
-      url: siteConfig.url,
+      url: absoluteUrl('/about'),
+    },
+  }
+}
+
+export function buildHowToSchema({
+  name,
+  description,
+  steps,
+}: {
+  name: string
+  description: string
+  steps: string[]
+}): Record<string, unknown> | null {
+  if (!steps || steps.length === 0) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: `How to use ${name}`,
+    description,
+    step: steps.map((text, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: `Step ${idx + 1}`,
+      text,
+    })),
+  }
+}
+
+export function buildCollectionSchema({
+  title,
+  description,
+  path,
+  items,
+}: {
+  title: string
+  description: string
+  path: string
+  items: Array<{ name: string; href: string }>
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: absoluteUrl(path),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.slice(0, 50).map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name,
+        url: absoluteUrl(item.href),
+      })),
     },
   }
 }
@@ -129,12 +208,16 @@ export function buildArticleSchema({
     author: {
       '@type': 'Person',
       name: siteConfig.author,
-      url: siteConfig.url,
+      url: absoluteUrl('/about'),
     },
     publisher: {
       '@type': 'Organization',
       name: siteConfig.title,
       url: siteConfig.url,
+      logo: {
+        '@type': 'ImageObject',
+        url: absoluteUrl('/icon-512.png'),
+      },
     },
   }
 }

@@ -1,3 +1,5 @@
+import { track } from '@vercel/analytics'
+
 export type AnalyticsParams = Record<string, string | number | boolean | undefined>
 
 export interface UserProperties {
@@ -25,6 +27,20 @@ class AnalyticsManager {
     const win = window as GtagWindow
     if (typeof win.gtag === 'function') {
       win.gtag('event', cleanName, params)
+    }
+
+    try {
+      if (params) {
+        const cleanProps: Record<string, string | number | boolean> = {}
+        for (const [k, v] of Object.entries(params)) {
+          if (v !== undefined) cleanProps[k] = v
+        }
+        track(cleanName, cleanProps)
+      } else {
+        track(cleanName)
+      }
+    } catch {
+      // Never block user interactions on analytics failures
     }
   }
 

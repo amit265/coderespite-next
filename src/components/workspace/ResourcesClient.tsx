@@ -52,7 +52,7 @@ export function ResourcesClient() {
           <Card key={res.title} className="flex flex-col justify-between group h-full">
             <CardHeader className="space-y-3 pb-4">
               <div className="flex items-center justify-between">
-                <div className="p-2 rounded-lg border border-violet-500/20 bg-violet-500/10 text-violet-400 flex items-center justify-center">
+                <div className="p-2 rounded-lg border border-violet-500/20 bg-violet-500/10 text-violet-700 dark:text-violet-400 flex items-center justify-center">
                   <Library className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <span className="text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase bg-secondary text-muted-foreground border border-border/40 tracking-wider">

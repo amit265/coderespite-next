@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { GradientHeading } from '@/components/ui/GradientHeading'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { RelatedResources } from '@/components/seo/RelatedResources'
+import { JsonLd, buildCollectionSchema } from '@/components/seo/JsonLd'
 import { buildPageMetadata } from '@/lib/seo'
 import { COLLECTIONS_REGISTRY } from '@/lib/data/hubs-data'
 import { FolderHeart, ArrowRight } from 'lucide-react'
@@ -19,9 +20,20 @@ export const metadata = buildPageMetadata({
 export default function CollectionsHubPage() {
   return (
     <div className="space-y-12">
+      <JsonLd
+        data={buildCollectionSchema({
+          title: 'Curated Developer Collections & Toolkits',
+          description: 'Workflow-grouped packs of tools, templates, guides, and AI assistants.',
+          path: '/collections',
+          items: COLLECTIONS_REGISTRY.map((c) => ({
+            name: c.title,
+            href: `/collections/${c.slug}`,
+          })),
+        })}
+      />
       <header className="space-y-4 max-w-3xl">
         <Breadcrumbs items={[{ name: 'Collections', href: '/collections' }]} />
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-semibold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-700 dark:text-violet-400 text-xs font-semibold">
           <FolderHeart className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{COLLECTIONS_REGISTRY.length} Workflow Toolkits</span>
         </div>

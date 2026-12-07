@@ -31,6 +31,7 @@ export async function generateMetadata({
     description: `${project.description} View live demo, GitHub source code, and related developer tools on CodeRespite.`,
     path: `/projects/${project.path}`,
     keywords: [project.title.toLowerCase(), project.category, 'source code', 'live demo'],
+    useRouteOgImage: true,
   })
 }
 
@@ -151,6 +152,35 @@ export default async function ProjectDetailPage({
           </Link>
         </div>
       </Card>
+
+      <section aria-labelledby="project-architecture-heading" className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card className="p-6 space-y-3 border-border/60">
+          <h2 id="project-architecture-heading" className="text-lg font-bold tracking-tight">
+            Engineering &amp; Architecture Summary
+          </h2>
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <strong>{project.title}</strong> is part of the CodeRespite{' '}
+            <strong>{categoryLabel}</strong> open engineering catalog. It demonstrates real-world state transitions, responsive viewport composition, accessible interactive controls, and maintainable component structure.
+          </p>
+          <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <li>Category Focus: {categoryLabel} interactive application workflow</li>
+            <li>Public Demo Status: {safeLive ? 'Deployed and live for immediate browser testing' : 'Source available on GitHub'}</li>
+            <li>Open Source Verification: Inspect commit structure, dependencies, and layout implementation directly on GitHub</li>
+          </ul>
+        </Card>
+
+        <Card className="p-6 space-y-3 border-border/60">
+          <h2 className="text-lg font-bold tracking-tight">
+            Explore Source &amp; Build Locally
+          </h2>
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            Review the repository implementation, adapt UI tokens, or extend features locally using standard Git tooling:
+          </p>
+          <pre className="p-3 rounded-lg bg-slate-950 text-emerald-300 font-mono text-xs overflow-x-auto leading-relaxed">
+            <code>{`git clone ${project.github || 'https://github.com/amit265'}\ncd ${project.path}\n# Inspect index.html or package.json scripts`}</code>
+          </pre>
+        </Card>
+      </section>
 
       <RelatedResources
         topics={mapCategoryToTopics(project.category)}

@@ -152,7 +152,7 @@ export function RegexTesterClient() {
 
       <div className="lg:col-span-7 space-y-4">
         {evaluation.error ? (
-          <div role="alert" className="p-3.5 rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-400 text-xs font-mono flex items-start gap-2.5">
+          <div role="alert" className="p-3.5 rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-mono flex items-start gap-2.5">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-500 mt-0.5" aria-hidden="true" />
             <div>
               <p className="font-semibold">RegExp Syntax Error:</p>
@@ -195,7 +195,7 @@ export function RegexTesterClient() {
                 {evaluation.matches.length > 0 ? (
                   evaluation.matches.map((m, idx) => (
                     <div key={`${m.index}-${idx}`} className="p-2 rounded bg-secondary/20 border border-border/40 flex flex-wrap justify-between gap-2">
-                      <span className="text-emerald-400">{m.text}</span>
+                      <span className="text-emerald-700 dark:text-emerald-400">{m.text}</span>
                       <span className="text-muted-foreground text-[11px]">
                         index {m.index}
                         {m.groups.length > 0 ? ` • groups: [${m.groups.join(', ')}]` : ''}

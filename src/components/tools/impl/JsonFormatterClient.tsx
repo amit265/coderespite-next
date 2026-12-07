@@ -151,7 +151,7 @@ export function JsonFormatterClient() {
           </CardHeader>
           <CardContent className="flex-1 p-0 relative overflow-hidden bg-black/10">
             {error && (
-              <div role="alert" className="absolute inset-x-4 top-4 p-3 rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-400 text-xs font-mono flex items-start gap-2.5">
+              <div role="alert" className="absolute inset-x-4 top-4 p-3 rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-mono flex items-start gap-2.5">
                 <AlertTriangle className="h-4 w-4 shrink-0 text-rose-500 mt-0.5" aria-hidden="true" />
                 <div className="space-y-1">
                   <p className="font-semibold">JSON Validation Error:</p>
@@ -165,7 +165,7 @@ export function JsonFormatterClient() {
               value={output}
               placeholder="Formatted output will display here..."
               className={`w-full h-full p-4 font-mono text-xs bg-transparent border-0 outline-none resize-none leading-relaxed ${
-                error ? 'pt-24 text-rose-400/60' : 'text-emerald-400'
+                error ? 'pt-24 text-rose-700 dark:text-rose-400/60' : 'text-emerald-700 dark:text-emerald-400'
               }`}
               spellCheck={false}
             />

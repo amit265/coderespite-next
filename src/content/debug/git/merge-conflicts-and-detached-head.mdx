@@ -1,0 +1,51 @@
+---
+title: "Resolving Git Merge Conflicts & Detached HEAD Safely"
+description: "Recover cleanly from detached HEAD commits, untangle rebase or merge conflicts, and inspect diffs without losing staged work."
+date: "2026-07-23"
+category: "Git"
+difficulty: "Beginner"
+tags: ["git"]
+topics: ["git"]
+---
+
+Running `git checkout <commit-hash>` puts your working tree in **detached HEAD** state—any new commits made there belong to no branch and risk garbage collection unless attached cleanly.
+
+## Symptoms
+
+```text
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+```
+
+## Root Cause
+
+Checking out an immutable commit SHA, tag, or remote ref directly detaches `HEAD` from local named branch pointers. Similarly, concurrent edits to identical file lines trigger `<<<<<<< HEAD` conflict markers during `merge` or `rebase`.
+
+## Quick Fix
+
+Preserve commits created in detached `HEAD` by creating a branch right where you stand, or re-anchoring onto `main`:
+
+```bash
+# Save detached HEAD commits onto a new branch immediately
+git switch -c recovery-branch
+
+# Check which commits exist on this branch
+git log -n 5 --oneline
+
+# Abort a messy merge or rebase cleanly at any time
+git merge --abort
+git rebase --abort
+```
+
+## Deep Explanation
+
+A Git branch is simply a movable 40-byte pointer referencing a commit SHA. When `HEAD` points directly to a commit instead of `refs/heads/main`, committing advances `HEAD` alone. Creating a branch with `git switch -c` gives those commits a permanent reference so you can inspect diffs or cherry-pick back onto `main`.
+
+Inspect side-by-side snippet differences anytime with the [CodeRespite Text Diff Checker](/tools/diff-checker).
+
+## Prevention
+
+1. Use `git switch <branch>` (or `git switch -c <new-branch>`) instead of overloaded legacy `git checkout`.
+2. Run `git status` and stash or commit dirty work before pulling or rebasing.
+3. Keep `git reflog` in mind: even deleted branch pointers stay recoverable locally for 30+ days.

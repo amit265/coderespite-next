@@ -114,7 +114,7 @@ ${sitemapUrl.trim() ? `Sitemap: ${sitemapUrl.trim()}` : ''}`.trim()
             </Button>
           </CardHeader>
           <CardContent className="p-4 bg-black/10">
-            <pre className="font-mono text-xs text-emerald-400 leading-relaxed overflow-x-auto whitespace-pre-wrap">
+            <pre className="font-mono text-xs text-emerald-700 dark:text-emerald-400 leading-relaxed overflow-x-auto whitespace-pre-wrap">
               <code>{result}</code>
             </pre>
           </CardContent>

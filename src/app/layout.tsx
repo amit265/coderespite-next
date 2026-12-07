@@ -74,6 +74,17 @@ export const metadata: Metadata = {
     images: [siteConfig.ogImage],
     creator: '@amit_265',
   },
+  alternates: {
+    types: {
+      'application/rss+xml': `${siteConfig.url}/feed.xml`,
+    },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : undefined,
+  },
   icons: {
     icon: [
       { url: '/favicon.ico' },

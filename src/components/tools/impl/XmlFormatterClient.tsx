@@ -129,7 +129,7 @@ export function XmlFormatterClient() {
           </CardHeader>
           <CardContent className="flex-1 p-0 bg-black/10 relative">
             {error && (
-              <div role="alert" className="m-3 p-3 rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-400 text-xs font-mono flex items-start gap-2">
+              <div role="alert" className="m-3 p-3 rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-mono flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{error}</span>
               </div>
@@ -139,7 +139,7 @@ export function XmlFormatterClient() {
               readOnly
               value={result}
               placeholder="Validated formatted XML displays here..."
-              className="w-full h-full p-4 font-mono text-xs bg-transparent border-0 outline-none resize-none leading-relaxed text-emerald-400"
+              className="w-full h-full p-4 font-mono text-xs bg-transparent border-0 outline-none resize-none leading-relaxed text-emerald-700 dark:text-emerald-400"
               spellCheck={false}
             />
           </CardContent>

@@ -28,10 +28,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/career/resume-review', priority: 0.85, changeFrequency: 'monthly' as const },
     { path: '/career/roadmaps', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/career/salary-guides', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/topics', priority: 0.85, changeFrequency: 'weekly' as const },
     { path: '/collections', priority: 0.85, changeFrequency: 'monthly' as const },
     { path: '/resources', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/projects', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/apps', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/about', priority: 0.75, changeFrequency: 'monthly' as const },
     { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/terms', priority: 0.3, changeFrequency: 'yearly' as const },
   ].map((item) => ({
@@ -62,12 +64,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }))
 
-  const proxiedEntries = PROXIED_HUBS.map((hub) => ({
-    url: absoluteUrl(hub.href),
-    lastModified: today,
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
-  }))
+  const proxiedEntries = PROXIED_HUBS.flatMap((hub) => [
+    {
+      url: absoluteUrl(hub.href),
+      lastModified: today,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    ...hub.subLinks.map((sub) => ({
+      url: absoluteUrl(sub.href),
+      lastModified: today,
+      changeFrequency: 'weekly' as const,
+      priority: 0.85,
+    })),
+  ])
 
   const collectionEntries = COLLECTIONS_REGISTRY.map((col) => ({
     url: absoluteUrl(`/collections/${col.slug}`),
@@ -109,7 +119,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.65,
   }))
 
-  return [
+  const combined = [
     ...coreRoutes,
     ...toolEntries,
     ...aiEntries,
@@ -121,4 +131,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...debugEntries,
     ...projectEntries,
   ]
+
+  const seen = new Set<string>()
+  return combined.filter((entry) => {
+    if (seen.has(entry.url)) return false
+    seen.add(entry.url)
+    return true
+  })
 }

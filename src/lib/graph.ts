@@ -61,6 +61,7 @@ const TOPIC_DEFINITIONS: Record<
       { title: 'Next.js App Router & Server Components Guide', href: '/learn/nextjs/app-router-architecture', type: 'Guide' },
       { title: 'Solving React Hydration Mismatch Errors', href: '/debug/react/hydration-error', type: 'Guide' },
       { title: 'Fixing Next.js Dynamic Server Usage Errors', href: '/debug/nextjs/dynamic-server-usage', type: 'Guide' },
+      { title: 'Debugging Next.js Server Action Serialization Errors', href: '/debug/nextjs/server-action-errors', type: 'Guide' },
     ],
     relatedTopics: ['react', 'seo', 'performance', 'typescript'],
   },
@@ -69,8 +70,10 @@ const TOPIC_DEFINITIONS: Record<
     description:
       'High-throughput server runtimes, REST/OpenAPI contracts, authentication middleware, and package debugging.',
     guides: [
+      { title: 'REST vs GraphQL vs tRPC Comparison Guide', href: '/learn/apis/rest-vs-graphql-vs-trpc', type: 'Guide' },
       { title: 'Resolving NPM ERESOLVE Dependency Conflicts', href: '/debug/package-managers/npm-conflicts', type: 'Guide' },
       { title: 'Fixing EADDRINUSE Port Already in Use Errors', href: '/debug/nodejs/port-in-use', type: 'Guide' },
+      { title: 'Fixing Node.js Heap Out of Memory Errors', href: '/debug/nodejs/heap-out-of-memory', type: 'Guide' },
       { title: 'Backend Systems & Database Pack', href: '/collections/backend-toolkit', type: 'Collection' },
     ],
     relatedTopics: ['docker', 'mongodb', 'security', 'system-design'],
@@ -80,6 +83,7 @@ const TOPIC_DEFINITIONS: Record<
     description:
       'Version control workflows, semantic Conventional Commits, diffs, and standout GitHub repository documentation.',
     guides: [
+      { title: 'Resolving Git Merge Conflicts & Detached HEAD', href: '/debug/git/merge-conflicts-and-detached-head', type: 'Guide' },
       { title: 'GitHub Profile README & Docs Standards', href: '/templates/github-profile', type: 'Template' },
     ],
     relatedTopics: ['docker', 'typescript', 'career'],
@@ -90,6 +94,7 @@ const TOPIC_DEFINITIONS: Record<
       'Reproducible container environments for Node.js, PostgreSQL, Redis, and multi-service local stacks.',
     guides: [
       { title: 'Docker & Containerization Fundamentals', href: '/learn/docker/containers-for-developers', type: 'Guide' },
+      { title: 'Fixing Docker Compose ECONNREFUSED Errors', href: '/debug/docker/connection-refused', type: 'Guide' },
       { title: 'Resolving NPM Dependency Conflicts', href: '/debug/package-managers/npm-conflicts', type: 'Guide' },
     ],
     relatedTopics: ['nodejs', 'system-design', 'mongodb'],
@@ -100,6 +105,7 @@ const TOPIC_DEFINITIONS: Record<
       'Schema modeling, SQL query optimization, NoSQL aggregation pipelines, and database scaling.',
     guides: [
       { title: 'SQL Indexing & Query Optimization Guide', href: '/learn/databases/sql-indexing-guide', type: 'Guide' },
+      { title: 'Fixing PostgreSQL Connection Pool Exhaustion', href: '/debug/databases/postgres-connection-pool', type: 'Guide' },
       { title: 'Distributed Systems Horizontal Scaling', href: '/learn/systems/scaling', type: 'Guide' },
     ],
     relatedTopics: ['system-design', 'nodejs', 'docker'],
@@ -110,6 +116,8 @@ const TOPIC_DEFINITIONS: Record<
       'JWT verification, CORS headers, OWASP Top 10 defenses, cryptographic hashing, and client-side XSS sanitization.',
     guides: [
       { title: 'REST & JWT Authentication Architecture', href: '/learn/security/jwt-authentication-guide', type: 'Guide' },
+      { title: 'HttpOnly Cookies vs JWT vs Sessions Compared', href: '/learn/security/cookies-vs-jwt-sessions', type: 'Guide' },
+      { title: 'Fixing Node.js SSL Certificate Chain Errors', href: '/debug/web/ssl-certificate-errors', type: 'Guide' },
       { title: 'Solving CORS Policy Block Mismatches', href: '/debug/web/cors-policy', type: 'Guide' },
     ],
     relatedTopics: ['nodejs', 'javascript', 'nextjs'],
@@ -121,6 +129,7 @@ const TOPIC_DEFINITIONS: Record<
     guides: [
       { title: 'Core Web Vitals (LCP, INP, CLS) Field Guide', href: '/learn/performance/core-web-vitals', type: 'Guide' },
       { title: 'Deep Dive into React State & Transitions', href: '/learn/react/state-management', type: 'Guide' },
+      { title: 'Fixing Node.js Heap Out of Memory Errors', href: '/debug/nodejs/heap-out-of-memory', type: 'Guide' },
     ],
     relatedTopics: ['nextjs', 'react', 'seo', 'css'],
   },
@@ -130,6 +139,7 @@ const TOPIC_DEFINITIONS: Record<
       'Load balancing, database sharding, caching topologies, message queues, and architecture interview prep.',
     guides: [
       { title: 'Distributed Systems Horizontal Scaling', href: '/learn/systems/scaling', type: 'Guide' },
+      { title: 'REST vs GraphQL vs tRPC Architecture', href: '/learn/apis/rest-vs-graphql-vs-trpc', type: 'Guide' },
       { title: 'Interview Q&A Bank', href: '/career/interview-prep', type: 'Hub' },
       { title: 'Engineering Roadmaps', href: '/career/roadmaps', type: 'Hub' },
     ],
@@ -159,6 +169,8 @@ const TOPIC_DEFINITIONS: Record<
     description:
       'Modern CSS layouts, gradients, accessible contrast ratios, dark mode color schemes, and responsive typography.',
     guides: [
+      { title: 'CSS Grid vs Flexbox Decision Cheat Sheet', href: '/learn/css/grid-vs-flexbox', type: 'Guide' },
+      { title: 'WCAG 2.2 Developer Accessibility Checklist', href: '/learn/accessibility/wcag-developer-checklist', type: 'Guide' },
       { title: 'Frontend Developer Toolkit', href: '/collections/frontend-toolkit', type: 'Collection' },
     ],
     relatedTopics: ['react', 'performance', 'seo'],

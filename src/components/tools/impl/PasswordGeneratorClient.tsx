@@ -68,7 +68,7 @@ export function PasswordGeneratorClient() {
 
     const bits = Math.round(length * Math.log2(poolSize))
     if (bits >= 128) return { bits, text: 'Very Strong (128+ bits)', color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20' }
-    if (bits >= 80) return { bits, text: 'Strong', color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' }
+    if (bits >= 80) return { bits, text: 'Strong', color: 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20' }
     if (bits >= 50) return { bits, text: 'Moderate', color: 'text-green-500 bg-green-500/10 border-green-500/20' }
     return { bits, text: 'Weak', color: 'text-rose-500 bg-rose-500/10 border-rose-500/20' }
   }
@@ -178,7 +178,7 @@ export function PasswordGeneratorClient() {
       <div className="lg:col-span-7 space-y-4">
         <Card className="bg-black/10 border-border/40">
           <CardContent className="p-6 flex flex-col items-center justify-between min-h-[140px] gap-4">
-            <span className="font-mono text-base md:text-xl text-center break-all select-all font-bold tracking-wider text-emerald-400">
+            <span className="font-mono text-base md:text-xl text-center break-all select-all font-bold tracking-wider text-emerald-700 dark:text-emerald-400">
               {password || <span className="text-muted-foreground/50 italic">Select at least one character group...</span>}
             </span>
 

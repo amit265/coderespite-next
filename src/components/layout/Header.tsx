@@ -18,11 +18,13 @@ const navItems = [
 ]
 
 const extraRoutes = [
+  { path: '/topics', name: 'Topic Ecosystems (14)' },
   { path: '/templates', name: 'Templates & Boilerplates' },
   { path: '/collections', name: 'Curated Collections' },
   { path: '/resources', name: 'Resource Library' },
   { path: '/apps', name: 'Mobile Apps' },
   { path: '/dashboard', name: 'Personal Cockpit' },
+  { path: '/about', name: 'About CodeRespite' },
 ]
 
 export function Header() {

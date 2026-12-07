@@ -1,6 +1,7 @@
 import { GradientHeading } from '@/components/ui/GradientHeading'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { RelatedResources } from '@/components/seo/RelatedResources'
+import { JsonLd, buildCollectionSchema } from '@/components/seo/JsonLd'
 import { ToolsCatalogClient } from '@/components/tools/ToolsCatalogClient'
 import { buildPageMetadata } from '@/lib/seo'
 import { TOOLS_REGISTRY } from '@/lib/data/tools-data'
@@ -17,16 +18,19 @@ export const metadata = buildPageMetadata({
   keywords: ['developer utilities', 'json formatter', 'jwt decoder', 'regex tester', 'seo tools'],
 })
 
-export default async function ToolsHubPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string }>
-}) {
-  const resolvedParams = await searchParams
-  const initialQuery = resolvedParams?.q || ''
-
+export default function ToolsHubPage() {
   return (
     <div className="space-y-12">
+      <JsonLd
+        data={buildCollectionSchema({
+          title: 'Developer Utilities — 26 Offline Browser Tools',
+          description:
+            '26 zero-latency, privacy-first browser utilities executing locally with zero sign-up.',
+          path: '/tools',
+          items: TOOLS_REGISTRY.map((t) => ({ name: t.title, href: t.href })),
+        })}
+      />
+
       <header className="space-y-4 max-w-3xl">
         <Breadcrumbs items={[{ name: 'Developer Utilities', href: '/tools' }]} />
         <GradientHeading as="h1">Developer Utilities</GradientHeading>
@@ -35,7 +39,7 @@ export default async function ToolsHubPage({
         </p>
       </header>
 
-      <ToolsCatalogClient initialQuery={initialQuery} />
+      <ToolsCatalogClient />
 
       <section aria-labelledby="more-suites-heading" className="border-t border-border/40 pt-10 space-y-4">
         <h2 id="more-suites-heading" className="text-xl font-bold tracking-tight">

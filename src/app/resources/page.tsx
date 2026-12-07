@@ -19,7 +19,7 @@ export default function ResourcesPage() {
     <div className="space-y-12">
       <header className="space-y-4 max-w-3xl">
         <Breadcrumbs items={[{ name: 'Resource Library', href: '/resources' }]} />
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-semibold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-700 dark:text-violet-400 text-xs font-semibold">
           <Library className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{RESOURCES_REGISTRY.length} Vetted Tools &amp; Services</span>
         </div>

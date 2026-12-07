@@ -1,0 +1,53 @@
+---
+title: "CSS Grid vs Flexbox Decision Cheat Sheet"
+description: "Choose confidently between CSS Grid 2D tracks and Flexbox 1D distribution with responsive patterns requiring zero media query bloat."
+date: "2026-07-29"
+category: "Frontend"
+difficulty: "Beginner"
+tags: ["css", "performance", "react"]
+topics: ["css", "performance", "react"]
+---
+
+Using Flexbox where CSS Grid belongs creates awkward percentage-width overrides, while forcing CSS Grid onto small toolbar rows prevents fluid button wrapping.
+
+## Quick Decision Rule
+
+- **Use Flexbox** for **1-dimensional flow** (`header` navbars, pill tags, icon + text buttons, space-between card footers).
+- **Use CSS Grid** for **2-dimensional alignment** or **intrinsic responsive card grids** where rows and columns align cleanly across tracks.
+
+## Responsive Intrinsic Grid (Zero Media Queries)
+
+```css
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+```
+
+Wrapping `minmax` around `min(100%, 280px)` prevents narrow `<300px` mobile screens from overflowing horizontally!
+
+## Equal-Height Card Footers with Subgrid or Flex Column
+
+Inside responsive Grid items, keep action buttons aligned neatly across ragged card descriptions by pairing outer Grid tracks with inner vertical Flex:
+
+```css
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+```
+
+## Rendering Performance Bonus (`content-visibility`)
+
+For long directory pages with 50+ Grid cards below the fold, skip off-screen paint work cleanly while keeping layout height stable:
+
+```css
+.deferred-grid-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+```
+
+Prototype layouts live anytime inside the [HTML & CSS Live Previewer](/tools/html-preview) or test gradient layers with our [CSS Gradient Generator](/tools/gradient-generator).

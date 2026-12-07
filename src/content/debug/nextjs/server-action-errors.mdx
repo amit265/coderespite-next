@@ -1,0 +1,57 @@
+---
+title: "Debugging Next.js Server Action Closure & Serialization Errors"
+description: "Fix Only plain objects can be passed to Client Components and Server Action closure capture bugs in Next.js App Router cleanly."
+date: "2026-07-28"
+category: "Next.js"
+difficulty: "Intermediate"
+tags: ["nextjs", "react", "typescript"]
+topics: ["nextjs", "react", "typescript"]
+---
+
+Next.js `'use server'` actions serialize arguments, return values, and enclosed scope cleanly over the RSC Flight protocol—failing immediately whenever non-serializable instances cross the server/client boundary.
+
+## Symptoms
+
+- `Error: Only plain objects, and a few built-ins, can be passed to Client Components from Server Components.`
+- `Error: Functions cannot be passed directly to Client Components unless explicitly marked with 'use server'.`
+
+## Root Cause
+
+Passing database ORM records containing `Date` subclasses, class instances, `Map`, `Set`, or methods across Server Actions or RSC props violates React Flight JSON-like serialization rules. Additionally, capturing sensitive variables inside inline `'use server'` closures encrypts and embeds those captured values inside client payloads!
+
+## Quick Fix
+
+Convert rich types cleanly into plain serializable objects and isolate Server Actions into dedicated module files:
+
+```ts
+// app/actions/profile.ts
+'use server'
+
+import { z } from 'zod'
+
+const InputSchema = z.object({
+  displayName: z.string().min(2).max(60),
+})
+
+export async function updateDisplayName(rawInput: unknown) {
+  const parsed = InputSchema.safeParse(rawInput)
+  if (!parsed.success) {
+    return { ok: false as const, error: 'Invalid display name' }
+  }
+
+  return {
+    ok: true as const,
+    updatedAtIso: new Date().toISOString(),
+  }
+}
+```
+
+## Deep Explanation
+
+Unlike traditional REST handlers, every `'use server'` function compiles into a public HTTP POST endpoint addressable directly by clients. Treat Server Actions identically to public API routes: validate every argument with Zod or runtime type guards, re-verify authenticated user permissions inside the action itself, and return clean serializable DTOs (`string`, `number`, plain arrays/objects).
+
+## Prevention
+
+1. Enforce input schema validation and session auth checks inside every exported Server Action.
+2. Convert `Date` fields with `.toISOString()` and ORM rows into typed plain objects before returning to Client Components.
+3. Read [Next.js App Router Architecture](/learn/nextjs/app-router-architecture) for clean boundary design.

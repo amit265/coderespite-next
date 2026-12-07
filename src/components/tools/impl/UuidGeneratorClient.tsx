@@ -143,7 +143,7 @@ export function UuidGeneratorClient() {
               </Button>
             )}
           </CardHeader>
-          <CardContent className="flex-1 p-4 overflow-y-auto font-mono text-xs text-emerald-400 space-y-1.5">
+          <CardContent className="flex-1 p-4 overflow-y-auto font-mono text-xs text-emerald-700 dark:text-emerald-400 space-y-1.5">
             {uuids.map((id, idx) => (
               <div key={`${id}-${idx}`} className="select-all">
                 {id}

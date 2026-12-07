@@ -185,7 +185,7 @@ export function JwtDecoderClient() {
         </Button>
 
         {error && (
-          <div role="alert" className="p-3.5 rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-400 text-xs font-mono flex items-start gap-2.5">
+          <div role="alert" className="p-3.5 rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-mono flex items-start gap-2.5">
             <AlertTriangle className="h-4 w-4 shrink-0 text-rose-500 mt-0.5" aria-hidden="true" />
             <p className="leading-relaxed">{error}</p>
           </div>
@@ -197,13 +197,13 @@ export function JwtDecoderClient() {
           <div className="space-y-4">
             <Card className="border-violet-500/20 bg-violet-500/5">
               <CardHeader className="py-2.5 border-b border-violet-500/10">
-                <span className="text-[10px] font-bold tracking-wider text-violet-400 uppercase font-mono flex items-center gap-1.5">
+                <span className="text-[10px] font-bold tracking-wider text-violet-700 dark:text-violet-400 uppercase font-mono flex items-center gap-1.5">
                   <Key className="h-3.5 w-3.5" aria-hidden="true" />
                   HEADER (ALGORITHM &amp; TOKEN TYPE)
                 </span>
               </CardHeader>
               <CardContent className="p-4">
-                <pre className="font-mono text-xs text-violet-300 leading-relaxed overflow-x-auto">
+                <pre className="font-mono text-xs text-violet-700 dark:text-violet-300 leading-relaxed overflow-x-auto">
                   {JSON.stringify(header, null, 2)}
                 </pre>
               </CardContent>
@@ -211,7 +211,7 @@ export function JwtDecoderClient() {
 
             <Card className="border-blue-500/20 bg-blue-500/5">
               <CardHeader className="py-2.5 border-b border-blue-500/10 flex flex-row items-center justify-between">
-                <span className="text-[10px] font-bold tracking-wider text-blue-400 uppercase font-mono flex items-center gap-1.5">
+                <span className="text-[10px] font-bold tracking-wider text-blue-700 dark:text-blue-400 uppercase font-mono flex items-center gap-1.5">
                   <Users className="h-3.5 w-3.5" aria-hidden="true" />
                   PAYLOAD (CLAIMS)
                 </span>
@@ -221,40 +221,40 @@ export function JwtDecoderClient() {
                 </Button>
               </CardHeader>
               <CardContent className="p-4 space-y-4">
-                <pre className="font-mono text-xs text-blue-300 leading-relaxed overflow-x-auto">
+                <pre className="font-mono text-xs text-blue-700 dark:text-blue-300 leading-relaxed overflow-x-auto">
                   {JSON.stringify(payload, null, 2)}
                 </pre>
 
                 <div className="border-t border-blue-500/10 pt-3 space-y-2">
-                  <div className="text-[10px] font-bold text-blue-400 uppercase tracking-widest flex items-center gap-1">
+                  <div className="text-[10px] font-bold text-blue-700 dark:text-blue-400 uppercase tracking-widest flex items-center gap-1">
                     <Info className="h-3 w-3" aria-hidden="true" /> Claim Interpretations
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                     {expNumber !== null && (
                       <div className="p-2 rounded bg-card/50 border border-border/30">
-                        <span className="text-[10px] uppercase font-bold block text-blue-400">
+                        <span className="text-[10px] uppercase font-bold block text-blue-700 dark:text-blue-400">
                           Expiration (exp) — {isExpired ? 'EXPIRED' : 'ACTIVE'}
                         </span>
-                        <span className={isExpired ? 'text-rose-400' : 'text-emerald-400'}>
+                        <span className={isExpired ? 'text-rose-700 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'}>
                           {formatTimestamp(expNumber)}
                         </span>
                       </div>
                     )}
                     {typeof payload.iat === 'number' && (
                       <div className="p-2 rounded bg-card/50 border border-border/30">
-                        <span className="text-[10px] uppercase font-bold block text-blue-400">Issued At (iat)</span>
+                        <span className="text-[10px] uppercase font-bold block text-blue-700 dark:text-blue-400">Issued At (iat)</span>
                         <span className="text-foreground">{formatTimestamp(payload.iat)}</span>
                       </div>
                     )}
                     {typeof payload.iss === 'string' && (
                       <div className="p-2 rounded bg-card/50 border border-border/30">
-                        <span className="text-[10px] uppercase font-bold block text-blue-400">Issuer (iss)</span>
+                        <span className="text-[10px] uppercase font-bold block text-blue-700 dark:text-blue-400">Issuer (iss)</span>
                         <span className="text-foreground truncate block">{payload.iss}</span>
                       </div>
                     )}
                     {typeof payload.sub === 'string' && (
                       <div className="p-2 rounded bg-card/50 border border-border/30">
-                        <span className="text-[10px] uppercase font-bold block text-blue-400">Subject (sub)</span>
+                        <span className="text-[10px] uppercase font-bold block text-blue-700 dark:text-blue-400">Subject (sub)</span>
                         <span className="text-foreground truncate block">{payload.sub}</span>
                       </div>
                     )}
@@ -265,13 +265,13 @@ export function JwtDecoderClient() {
 
             <Card className="border-border/40 bg-card/40 text-xs py-3 px-4 font-mono flex items-center justify-between" hoverEffect={false}>
               {sigStatus === 'valid' && (
-                <span className="flex items-center gap-2 text-emerald-400 font-semibold">
+                <span className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-semibold">
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   HMAC Signature Verified Locally
                 </span>
               )}
               {sigStatus === 'invalid' && (
-                <span className="flex items-center gap-2 text-rose-400 font-semibold">
+                <span className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-semibold">
                   <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                   HMAC Signature Mismatch
                 </span>

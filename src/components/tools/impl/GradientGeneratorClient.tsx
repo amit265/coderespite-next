@@ -113,7 +113,7 @@ export function GradientGeneratorClient() {
 
         <Card>
           <CardContent className="p-4 flex flex-wrap items-center justify-between gap-3">
-            <pre className="font-mono text-xs text-emerald-400 overflow-x-auto">
+            <pre className="font-mono text-xs text-emerald-700 dark:text-emerald-400 overflow-x-auto">
               <code>{cssCode}</code>
             </pre>
             <Button variant="secondary" size="sm" onClick={() => void handleCopy()}>

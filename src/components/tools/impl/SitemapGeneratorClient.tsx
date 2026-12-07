@@ -129,7 +129,7 @@ export function SitemapGeneratorClient() {
             </Button>
           </CardHeader>
           <CardContent className="p-4 bg-black/10">
-            <pre className="font-mono text-xs text-emerald-400 leading-relaxed overflow-x-auto max-h-[380px]">
+            <pre className="font-mono text-xs text-emerald-700 dark:text-emerald-400 leading-relaxed overflow-x-auto max-h-[380px]">
               <code>{xmlOutput}</code>
             </pre>
           </CardContent>

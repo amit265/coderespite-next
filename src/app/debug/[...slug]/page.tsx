@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { buildPageMetadata } from '@/lib/seo'
+import { absoluteUrl, buildPageMetadata } from '@/lib/seo'
 import { getAllFilesFrontMatter, getFileBySlug } from '@/lib/mdx'
 import { MdxArticleLayout } from '@/components/mdx/MdxArticleLayout'
 
@@ -28,6 +28,7 @@ export async function generateMetadata({
       keywords: doc.frontMatter.tags ?? [],
       type: 'article',
       publishedTime: doc.frontMatter.date,
+      image: absoluteUrl(`/api/og?kind=debug&slug=${encodeURIComponent(doc.frontMatter.slug)}`),
     })
   } catch {
     return { title: 'Debug Guide Not Found' }

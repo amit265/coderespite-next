@@ -17,7 +17,7 @@ export default function UserDashboardPage() {
     <div className="space-y-10">
       <header className="space-y-4 max-w-3xl">
         <Breadcrumbs items={[{ name: 'Cockpit Dashboard', href: '/dashboard' }]} />
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-semibold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-700 dark:text-violet-400 text-xs font-semibold">
           <User className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Developer Workspace Cockpit</span>
         </div>

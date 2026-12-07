@@ -6,6 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Button } from '@/components/ui/Button'
 import { GradientHeading } from '@/components/ui/GradientHeading'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { JsonLd, buildCollectionSchema } from '@/components/seo/JsonLd'
 import { buildPageMetadata } from '@/lib/seo'
 
 export function generateStaticParams() {
@@ -28,6 +29,7 @@ export async function generateMetadata({
     description: `${topic.description} Explore ${topic.resources.length} integrated utilities, debugging guides, templates, and AI assistants on CodeRespite.`,
     path: `/topic/${topic.slug}`,
     keywords: [topic.name.toLowerCase(), `${topic.name.toLowerCase()} tools`, `${topic.name.toLowerCase()} tutorials`],
+    useRouteOgImage: true,
   })
 }
 
@@ -45,14 +47,23 @@ export default async function TopicHubPage({
 
   return (
     <div className="space-y-12">
+      <JsonLd
+        data={buildCollectionSchema({
+          title: `${topic.name} Ecosystem`,
+          description: topic.description,
+          path: `/topic/${topic.slug}`,
+          items: topic.resources.map((r) => ({ name: r.title, href: r.href })),
+        })}
+      />
+
       <header className="space-y-4 max-w-3xl">
         <Breadcrumbs
           items={[
-            { name: 'Topics', href: '/collections' },
+            { name: 'Topics', href: '/topics' },
             { name: `${topic.name} Ecosystem`, href: `/topic/${topic.slug}` },
           ]}
         />
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-semibold uppercase tracking-wider font-mono">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-700 dark:text-violet-400 text-xs font-semibold uppercase tracking-wider font-mono">
           <Box className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Topic Cluster Hub ({topic.resources.length} Resources)</span>
         </div>
@@ -74,11 +85,11 @@ export default async function TopicHubPage({
           return (
             <Card
               key={res.href}
-              className="flex flex-col justify-between group h-full hover:border-violet-500/25"
+              className="deferred-grid-item flex flex-col justify-between group h-full hover:border-violet-500/25"
             >
               <CardHeader className="space-y-3 pb-4">
                 <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-lg border border-violet-500/20 bg-violet-500/10 text-violet-400 flex items-center justify-center">
+                  <div className="p-2 rounded-lg border border-violet-500/20 bg-violet-500/10 text-violet-700 dark:text-violet-400 flex items-center justify-center">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <span className="text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase bg-secondary text-muted-foreground border border-border/40 tracking-wider">

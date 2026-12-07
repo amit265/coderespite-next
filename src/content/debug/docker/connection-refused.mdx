@@ -1,0 +1,58 @@
+---
+title: "Fixing Docker Compose ECONNREFUSED Between App & Database"
+description: "Resolve connect ECONNREFUSED 127.0.0.1:5432 errors when Node.js containers try connecting to PostgreSQL or Redis inside Docker Compose."
+date: "2026-07-22"
+category: "Docker"
+difficulty: "Beginner"
+tags: ["docker", "nodejs", "mongodb"]
+topics: ["docker", "nodejs", "mongodb"]
+---
+
+A Node.js API container failing with `ECONNREFUSED 127.0.0.1:5432` usually runs cleanly on localhost outside Docker because inside a container `127.0.0.1` resolves to the **API container itself**, not the PostgreSQL container.
+
+## Symptoms
+
+```text
+Error: connect ECONNREFUSED 127.0.0.1:5432
+    at TCPConnectWrap.afterConnect [as oncomplete]
+```
+
+## Root Cause
+
+Two misconfigurations trigger this error inside Docker networks:
+
+1. Connection URLs point to `localhost` or `127.0.0.1` instead of the Docker Compose **service name** (e.g., `db` or `postgres`).
+2. The Node service boots a few hundred milliseconds before PostgreSQL finishes initialization (`depends_on` without `service_healthy`).
+
+## Quick Fix
+
+Reference the Compose service hostname in `DATABASE_URL` and gate startup on `service_healthy`:
+
+```yaml
+services:
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/app_db
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+```
+
+## Deep Explanation
+
+Docker Compose creates a bridge network where containers reach peers via internal DNS names equal to their service keys (`db:5432`, `redis:6379`). Never hardcode container IP addresses because Docker reassigns them across restarts.
+
+## Prevention
+
+- Use the [Docker Compose Node + Postgres + Redis Template](/templates/docker-compose) as a baseline.
+- Separate `.env.local` (host `localhost:5432`) from container environment overrides cleanly.
+- Implement exponential-backoff retry loops during database client boot in production workers.

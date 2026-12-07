@@ -1,0 +1,33 @@
+---
+title: "HttpOnly Cookies vs JWT vs Server Sessions Compared"
+description: "Compare security, revocation, scaling, and XSS/CSRF tradeoffs between opaque session cookies, stateless JWT headers, and hybrid auth patterns."
+date: "2026-07-24"
+category: "Security"
+difficulty: "Intermediate"
+tags: ["security", "nodejs", "nextjs"]
+topics: ["security", "nodejs", "nextjs"]
+---
+
+Choosing how to authenticate users shapes latency, token revocation, XSS blast radius, and cross-origin ergonomics across every endpoint in your stack.
+
+## Head-to-Head Comparison
+
+| Strategy | Storage | Immediate Revocation | XSS Exposure | Best Use Case |
+| --- | --- | --- | --- | --- |
+| **HttpOnly Session Cookie** | Redis / DB store | Instant (`DEL session_id`) | Protected from `document.cookie` JS reads | Web SaaS, Next.js apps |
+| **Stateless JWT (Bearer Header)** | Client memory / `localStorage` | Hard until `exp` passes | Exposed if stored in `localStorage` | Service-to-service APIs, CLI tokens |
+| **Hybrid Short JWT + Refresh Cookie** | Access in memory, Refresh in `HttpOnly` cookie | Strong (revoke refresh token on DB) | Minimal | Distributed SPAs + Microservices |
+
+## Why `localStorage` JWTs Fail Audits
+
+Any script running on your origin (including compromised npm analytics widgets or XSS bugs) can execute `localStorage.getItem('token')` and exfiltrate long-lived credentials silently. Setting `HttpOnly; Secure; SameSite=Lax` cookies prevents JavaScript from ever reading the session token.
+
+## Implementing Hybrid Auth Cleanly
+
+1. Mint a short-lived **5-minute** access JWT (`RS256` or `EdDSA`).
+2. Store an opaque rotating refresh secret in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie backed by Redis.
+3. Always inspect token claims locally during debugging using the [CodeRespite JWT Decoder](/tools/jwt-decoder) and never embed secrets inside unencrypted JWT claims.
+
+## When Stateless Tokens Make Sense
+
+Use signed asymmetric JWTs across **backend-to-backend internal gateways** (where services verify claims without central Redis roundtrips) while keeping browser authentication grounded in `HttpOnly` session cookies + CSRF-safe `SameSite` policies.

@@ -144,7 +144,7 @@ export function SchemaGeneratorClient() {
             </Button>
           </CardHeader>
           <CardContent className="p-4 bg-black/10">
-            <pre className="font-mono text-xs text-emerald-400 leading-relaxed overflow-x-auto">
+            <pre className="font-mono text-xs text-emerald-700 dark:text-emerald-400 leading-relaxed overflow-x-auto">
               <code>{jsonLdString}</code>
             </pre>
           </CardContent>

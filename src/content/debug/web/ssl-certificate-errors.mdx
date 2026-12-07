@@ -1,0 +1,49 @@
+---
+title: "Fixing Node.js UNABLE_TO_VERIFY_LEAF_SIGNATURE SSL Errors"
+description: "Resolve Node fetch UNABLE_TO_VERIFY_LEAF_SIGNATURE and SELF_SIGNED_CERT_IN_CHAIN errors cleanly without disabling TLS verification in production."
+date: "2026-07-27"
+category: "Security"
+difficulty: "Intermediate"
+tags: ["security", "nodejs"]
+topics: ["security", "nodejs"]
+---
+
+Corporate HTTP proxies, internal microservices, and misconfigured upstream TLS chains often omit intermediate certificates, causing Node `fetch` or `axios` requests to abort TLS handshakes cleanly.
+
+## Symptoms
+
+```text
+TypeError: fetch failed
+  [cause]: Error: unable to verify the first certificate
+  code: 'UNABLE_TO_VERIFY_LEAF_SIGNATURE'
+```
+
+## Root Cause
+
+Chromium browsers sometimes cache intermediate CA certificates automatically via AIA fetching, whereas Node.js / OpenSSL requires the full intermediate chain sent directly by the TLS server OR explicitly trusted via `NODE_EXTRA_CA_CERTS`.
+
+## Quick Fix
+
+Never disable certificate checks globally (`NODE_TLS_REJECT_UNAUTHORIZED=0` strips MITM defense across every domain!). Instead supply the enterprise/custom CA root bundle cleanly:
+
+```bash
+# Linux / macOS: point Node explicitly at your CA bundle PEM
+export NODE_EXTRA_CA_CERTS=/etc/ssl/certs/company-root-ca.pem
+npm run dev
+```
+
+For upstream servers you control (Nginx, Envoy, Cloudflare), deploy the **fullchain.pem** certificate rather than the leaf `cert.pem` alone.
+
+## Deep Explanation
+
+Leaving `NODE_TLS_REJECT_UNAUTHORIZED="0"` in container environment variables disables hostname and chain verification for payment gateways, OAuth providers, and package downloads simultaneously. Diagnosing whether an upstream server fails solely due to missing intermediates takes one command:
+
+```bash
+openssl s_client -connect api.example.com:443 -showcerts </dev/null
+```
+
+## Prevention
+
+1. Always configure web proxies with complete intermediate CA certificate bundles.
+2. Add `NODE_EXTRA_CA_CERTS` in corporate CI/developer profiles rather than toggling TLS off.
+3. Validate REST integrations cleanly alongside [REST & JWT Authentication Guide](/learn/security/jwt-authentication-guide).

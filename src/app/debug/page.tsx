@@ -3,13 +3,14 @@ import { buildPageMetadata } from '@/lib/seo'
 import { getAllFilesFrontMatter } from '@/lib/mdx'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { RelatedResources } from '@/components/seo/RelatedResources'
+import { JsonLd, buildCollectionSchema } from '@/components/seo/JsonLd'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { GradientHeading } from '@/components/ui/GradientHeading'
 import { ArrowRight, Bug, Clock, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 export const metadata = buildPageMetadata({
-  title: 'Debug Hub — Production Error Solutions & Root-Cause Manuals',
+  title: 'Debug Hub — Error Fixes & Root-Cause Manuals',
   description:
     'Step-by-step troubleshooting guides for React hydration mismatches, Next.js DynamicServerError, TypeScript strict errors, CORS headers, npm ERESOLVE, and EADDRINUSE.',
   path: '/debug',
@@ -32,6 +33,14 @@ export default async function DebugHubPage() {
 
   return (
     <div className="space-y-12">
+      <JsonLd
+        data={buildCollectionSchema({
+          title: 'CodeRespite Engineering Debug Hub',
+          description: 'Root-cause manuals and production fixes for common runtime and build errors.',
+          path: '/debug',
+          items: guides.map((g) => ({ name: g.title, href: `/debug/${g.slug}` })),
+        })}
+      />
       <header className="space-y-4">
         <Breadcrumbs items={[{ name: 'Debug Hub', href: '/debug' }]} />
         <div className="space-y-2 max-w-3xl">

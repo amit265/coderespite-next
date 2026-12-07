@@ -80,9 +80,9 @@ export function Footer() {
               Topics &amp; Packs
             </h2>
             <ul className="space-y-2 text-xs text-muted-foreground">
+              <li><Link href="/topics" className="hover:text-primary transition-colors">All Topics (14)</Link></li>
               <li><Link href="/topic/react" className="hover:text-primary transition-colors">React Ecosystem</Link></li>
               <li><Link href="/topic/nextjs" className="hover:text-primary transition-colors">Next.js Ecosystem</Link></li>
-              <li><Link href="/topic/typescript" className="hover:text-primary transition-colors">TypeScript Ecosystem</Link></li>
               <li><Link href="/collections" className="hover:text-primary transition-colors">Curated Collections</Link></li>
               <li><Link href="/templates" className="hover:text-primary transition-colors">Templates &amp; Boilerplates</Link></li>
             </ul>
@@ -96,7 +96,7 @@ export function Footer() {
               <li><Link href="/career" className="hover:text-primary transition-colors">Career Center</Link></li>
               <li><Link href="/resources" className="hover:text-primary transition-colors">Resource Library</Link></li>
               <li><Link href="/projects" className="hover:text-primary transition-colors">Projects Archive (80)</Link></li>
-              <li><Link href="/dashboard" className="hover:text-primary transition-colors">Personal Cockpit</Link></li>
+              <li><Link href="/about" className="hover:text-primary transition-colors">About CodeRespite</Link></li>
               <li><Link href="/sitemap.xml" className="hover:text-primary transition-colors">XML Sitemap</Link></li>
             </ul>
           </div>
@@ -104,13 +104,22 @@ export function Footer() {
 
         <div className="border-t border-border/40 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} CodeRespite. All rights reserved.</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-5">
+            <Link href="/about" className="hover:text-primary transition-colors">
+              About
+            </Link>
             <Link href="/privacy" className="hover:text-primary transition-colors">
               Privacy Policy
             </Link>
             <Link href="/terms" className="hover:text-primary transition-colors">
               Terms of Service
             </Link>
+            <a href="/feed.xml" className="hover:text-primary transition-colors">
+              RSS Feed
+            </a>
+            <a href="/llms.txt" className="hover:text-primary transition-colors">
+              llms.txt
+            </a>
             <Link href="/notes" className="hover:text-primary transition-colors">
               Notebook
             </Link>

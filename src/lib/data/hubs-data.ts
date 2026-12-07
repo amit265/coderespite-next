@@ -61,7 +61,7 @@ export const TEMPLATES_REGISTRY: TemplateRegistryItem[] = [
     description:
       'Clean TypeScript React functional component template with typed props, abortable fetch, loading, and error states.',
     metaDescription:
-      'Copy-ready React TypeScript component boilerplate with AbortController async state handling and strict props.',
+      'Copy-ready React TypeScript functional component boilerplate featuring AbortController async state handling, strict props, and error boundaries.',
     category: 'Starters',
     topics: ['react', 'typescript'],
     keywords: ['react typescript component template', 'react starter boilerplate'],
@@ -81,7 +81,7 @@ export const TEMPLATES_REGISTRY: TemplateRegistryItem[] = [
     description:
       'Opinionated VS Code settings for format-on-save, ESLint auto-fix, Prettier formatting, and search exclusions.',
     metaDescription:
-      'Recommended VS Code settings.json for TypeScript, Next.js, Prettier, and ESLint with format-on-save and clean exclusions.',
+      'Recommended VS Code settings.json for TypeScript, Next.js, Prettier, and ESLint with format-on-save, auto-fix rules, and clean search exclusions.',
     category: 'Starters',
     topics: ['typescript', 'git'],
     keywords: ['vscode settings json', 'prettier eslint vscode config'],
@@ -100,7 +100,7 @@ export const TEMPLATES_REGISTRY: TemplateRegistryItem[] = [
     description:
       'Interactive Markdown builder for your GitHub profile README featuring your real bio, custom stack badges, and links.',
     metaDescription:
-      'Build a standout GitHub Profile README.md interactively with custom bio, tech stack badges, and social links.',
+      'Build a standout GitHub Profile README.md interactively with custom bio, dynamic tech stack shields.io badges, live preview, and social links.',
     category: 'Documentation',
     topics: ['git'],
     keywords: ['github profile readme generator', 'github bio markdown builder'],
@@ -120,7 +120,7 @@ export const TEMPLATES_REGISTRY: TemplateRegistryItem[] = [
     description:
       'Generate structured JSON portfolio manifests for projects, skills, and social links.',
     metaDescription:
-      'Generate structured JSON configuration files for developer portfolio websites and static site generators.',
+      'Generate structured JSON portfolio configuration manifests for developer portfolio websites, theme tokens, sections, and static site generators.',
     category: 'Starters',
     topics: ['react', 'nextjs'],
     keywords: ['developer portfolio config', 'portfolio json template'],
@@ -140,7 +140,7 @@ export const TEMPLATES_REGISTRY: TemplateRegistryItem[] = [
     description:
       'Draft clean REST API documentation containing path params, headers, JSON payloads, and error codes.',
     metaDescription:
-      'Interactive REST API Markdown documentation template with request parameters, headers, and response examples.',
+      'Interactive REST API Markdown documentation builder generating endpoint specifications, curl examples, headers, and JSON response schemas cleanly.',
     category: 'Documentation',
     topics: ['nodejs', 'typescript'],
     keywords: ['rest api documentation template', 'api markdown schema'],
@@ -162,6 +162,7 @@ export interface ProxiedHubItem {
   category: 'Productivity' | 'Converters' | 'Finance' | 'AI & Career'
   badge: string
   keywords: string[]
+  subLinks: Array<{ title: string; href: string }>
 }
 
 export const PROXIED_HUBS: ProxiedHubItem[] = [
@@ -174,6 +175,19 @@ export const PROXIED_HUBS: ProxiedHubItem[] = [
     category: 'Productivity',
     badge: 'PDF Suite',
     keywords: ['pdf toolkit', 'merge pdf', 'compress pdf', 'split pdf'],
+    subLinks: [
+      { title: 'All PDF Tools', href: '/pdftoolkit/tools' },
+      { title: 'Merge PDF', href: '/pdftoolkit/tools/merge-pdf' },
+      { title: 'Split PDF', href: '/pdftoolkit/tools/split-pdf' },
+      { title: 'Compress PDF', href: '/pdftoolkit/tools/compress-pdf' },
+      { title: 'PDF to JPG', href: '/pdftoolkit/tools/pdf-to-jpg' },
+      { title: 'JPG to PDF', href: '/pdftoolkit/tools/jpg-to-pdf' },
+      { title: 'PDF to Word', href: '/pdftoolkit/tools/pdf-to-word' },
+      { title: 'Word to PDF', href: '/pdftoolkit/tools/word-to-pdf' },
+      { title: 'Rotate PDF', href: '/pdftoolkit/tools/rotate-pdf' },
+      { title: 'Extract PDF Pages', href: '/pdftoolkit/tools/extract-pages' },
+      { title: 'Remove PDF Pages', href: '/pdftoolkit/tools/remove-pages' },
+    ],
   },
   {
     slug: 'converter-hub',
@@ -184,16 +198,39 @@ export const PROXIED_HUBS: ProxiedHubItem[] = [
     category: 'Converters',
     badge: 'Converters',
     keywords: ['unit converter', 'converter hub', 'file converter'],
+    subLinks: [
+      { title: 'All Converters', href: '/converter-hub/converters' },
+      { title: 'Length Converters', href: '/converter-hub/converters/length' },
+      { title: 'Temperature Converters', href: '/converter-hub/converters/temperature' },
+      { title: 'Weight Converters', href: '/converter-hub/converters/weight' },
+      { title: 'Digital Storage', href: '/converter-hub/converters/digital-storage' },
+      { title: 'Currency Converter', href: '/converter-hub/converters/currency' },
+      { title: 'MB to GB', href: '/converter-hub/converters/mb-to-gb' },
+      { title: 'Inches to CM', href: '/converter-hub/converters/inches-to-cm' },
+      { title: 'Fahrenheit to Celsius', href: '/converter-hub/converters/fahrenheit-to-celsius' },
+      { title: 'Pounds to KG', href: '/converter-hub/converters/pounds-to-kg' },
+    ],
   },
   {
     slug: 'finance-calculator-hub',
     href: '/finance-calculator-hub',
     title: 'Finance Calculator Hub',
     description:
-      'Interactive compound interest, EMI, SIP, tax, and ROI calculators to model compensation and savings.',
+      'Interactive compound interest, mortgage, retirement, debt payoff, and budgeting calculators to model savings.',
     category: 'Finance',
     badge: 'Calculators',
-    keywords: ['finance calculator', 'compound interest', 'emi calculator', 'sip calculator'],
+    keywords: ['finance calculator', 'compound interest', 'mortgage calculator', 'retirement calculator'],
+    subLinks: [
+      { title: 'All Calculators', href: '/finance-calculator-hub/calculators' },
+      { title: 'Compound Interest', href: '/finance-calculator-hub/calculators/compound-interest' },
+      { title: 'Mortgage Calculator', href: '/finance-calculator-hub/calculators/mortgage' },
+      { title: 'Retirement Planner', href: '/finance-calculator-hub/calculators/retirement' },
+      { title: 'Debt Payoff', href: '/finance-calculator-hub/calculators/debt-payoff' },
+      { title: 'Simple Interest', href: '/finance-calculator-hub/calculators/simple-interest' },
+      { title: 'Auto Loan', href: '/finance-calculator-hub/calculators/auto-loan' },
+      { title: 'Budget Planner', href: '/finance-calculator-hub/calculators/budget' },
+      { title: 'Net Worth Tracker', href: '/finance-calculator-hub/calculators/net-worth' },
+    ],
   },
   {
     slug: 'interview-coach-ai',
@@ -204,16 +241,30 @@ export const PROXIED_HUBS: ProxiedHubItem[] = [
     category: 'AI & Career',
     badge: 'Interview AI',
     keywords: ['ai interview coach', 'mock interview coaching', 'behavioral prep'],
+    subLinks: [
+      { title: 'Mock Interview', href: '/interview-coach-ai/mock-interview' },
+      { title: 'Resume Review', href: '/interview-coach-ai/resume-review' },
+      { title: 'Behavioral Questions', href: '/interview-coach-ai/behavioral-questions' },
+      { title: 'STAR Method', href: '/interview-coach-ai/star-method' },
+      { title: 'Software Engineering Q&As', href: '/interview-coach-ai/interview-questions/software-engineering' },
+      { title: 'Product Management Q&As', href: '/interview-coach-ai/interview-questions/product-management' },
+    ],
   },
   {
     slug: 'ai-writing',
     href: '/ai-writing',
     title: 'AI Writing Studio',
     description:
-      'Grammar check, tone rewriting, technical summarizing, and content polishing assistants.',
+      'Grammar check, AI humanizer, tone rewriting, and email polishing assistants.',
     category: 'AI & Career',
     badge: 'Writing AI',
     keywords: ['ai writing', 'grammar checker', 'technical writing assistant'],
+    subLinks: [
+      { title: 'AI Humanizer', href: '/ai-writing/ai-humanizer' },
+      { title: 'Grammar Checker', href: '/ai-writing/grammar-checker' },
+      { title: 'Tone Changer', href: '/ai-writing/tone-changer' },
+      { title: 'Email Rewriter', href: '/ai-writing/email-rewriter' },
+    ],
   },
 ]
 
@@ -241,7 +292,7 @@ export const COLLECTIONS_REGISTRY: CollectionPack[] = [
       'Essential utilities, color/CSS generators, React starters, and WCAG audits for modern UI engineering.',
     metaDescription:
       'Curated Frontend Developer Toolkit with JSON Formatter, CSS Gradient Generator, Color Picker, Regex Builder, and React Starter.',
-    accent: 'text-violet-400 bg-violet-500/10 border-violet-500/20',
+    accent: 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20',
     items: [
       { title: 'JSON Formatter & Validator', description: 'Beautify and validate API payloads locally.', href: '/tools/json-formatter', type: 'Tool' },
       { title: 'Color Picker & WCAG Contrast', description: 'Convert HEX/RGB/HSL and check contrast ratios.', href: '/tools/color-picker', type: 'Tool' },
@@ -258,7 +309,7 @@ export const COLLECTIONS_REGISTRY: CollectionPack[] = [
       'Decode JWTs, format SQL/YAML, test cron schedules, and spin up Node + Postgres Docker stacks.',
     metaDescription:
       'Backend Systems Toolkit featuring JWT Decoder, SQL Formatter, Cron Generator, Docker Compose stack, and SQL AI Generator.',
-    accent: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
+    accent: 'text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20',
     items: [
       { title: 'JWT Decoder & Inspector', description: 'Inspect claims and verify HMAC signatures locally.', href: '/tools/jwt-decoder', type: 'Tool' },
       { title: 'SQL Formatter & Beautifier', description: 'Format and align SQL queries cleanly.', href: '/tools/sql-formatter', type: 'Tool' },
@@ -275,7 +326,7 @@ export const COLLECTIONS_REGISTRY: CollectionPack[] = [
       'Prompt optimization, code review, unit testing, API doc generation, and AI writing workflows.',
     metaDescription:
       'AI Engineering Toolkit with Prompt Optimizer, Unit Test Generator, Security Auditor, API Doc Builder, and AI Writing Studio.',
-    accent: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
     items: [
       { title: 'AI Prompt Optimizer', description: 'Structure raw prompts with constraints and schemas.', href: '/ai/prompt-optimizer', type: 'Assistant' },
       { title: 'AI Code Explainer & Reviewer', description: 'Deconstruct logic and catch edge-case bugs.', href: '/ai/code-explainer', type: 'Assistant' },
@@ -291,7 +342,7 @@ export const COLLECTIONS_REGISTRY: CollectionPack[] = [
       'Everything needed to ship indexable web pages: Meta Tags, JSON-LD Schema, XML Sitemaps, robots.txt, and SVG/Image compression.',
     metaDescription:
       'Technical SEO Toolkit for developers: Meta Tag Generator, Schema JSON-LD Generator, XML Sitemap Generator, robots.txt, and Image Compressor.',
-    accent: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
+    accent: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
     items: [
       { title: 'Meta Tag & Open Graph Generator', description: 'Generate SERP and social preview tags.', href: '/tools/meta-tag-generator', type: 'Tool' },
       { title: 'SEO Schema JSON-LD Generator', description: 'Emit TechArticle & SoftwareApplication schema.', href: '/tools/schema-generator', type: 'Tool' },
@@ -308,7 +359,7 @@ export const COLLECTIONS_REGISTRY: CollectionPack[] = [
       'Practice coding quizzes, simulate live system design rounds, optimize your ATS resume, and review salary benchmarks.',
     metaDescription:
       'Complete developer interview preparation pack: Mock Interview Simulator, AI Interview Coach, ATS Resume Reviewer, Quizzes, and Salary Guides.',
-    accent: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
+    accent: 'text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20',
     items: [
       { title: 'AI Interview Coach', description: 'Full interactive interview coaching workspace.', href: '/interview-coach-ai', type: 'Hub' },
       { title: 'AI Interview Simulator', description: 'Frontend & System Design technical mock loops.', href: '/ai/interview-simulator', type: 'Assistant' },
@@ -324,7 +375,7 @@ export const COLLECTIONS_REGISTRY: CollectionPack[] = [
       'PDF manipulation, universal unit converters, finance modeling, QR generation, and Markdown editing in one place.',
     metaDescription:
       'Developer and creator productivity pack featuring PDF Toolkit, Converter Hub, Finance Calculator Hub, QR Generator, and Markdown Preview.',
-    accent: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+    accent: 'text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
     items: [
       { title: 'PDF Toolkit Suite', description: 'Merge, split, and compress PDFs quickly.', href: '/pdftoolkit', type: 'Hub' },
       { title: 'Converter Hub', description: 'Units, currencies, and data conversions.', href: '/converter-hub', type: 'Hub' },

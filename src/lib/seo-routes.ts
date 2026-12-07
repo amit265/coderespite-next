@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { buildPageMetadata } from '@/lib/seo'
+import { absoluteUrl, buildPageMetadata } from '@/lib/seo'
 import { getToolBySlug } from '@/lib/data/tools-data'
 import { getAIBySlug } from '@/lib/data/ai-data'
 import { getTemplateBySlug } from '@/lib/data/hubs-data'
@@ -12,6 +12,7 @@ export function getToolMetadata(slug: string): Metadata {
     description: tool.metaDescription,
     path: tool.href,
     keywords: tool.keywords,
+    image: absoluteUrl(`/api/og?kind=tool&slug=${encodeURIComponent(tool.slug)}`),
   })
 }
 
@@ -23,6 +24,7 @@ export function getAIMetadata(slug: string): Metadata {
     description: ai.metaDescription,
     path: ai.href,
     keywords: ai.keywords,
+    image: absoluteUrl(`/api/og?kind=ai&slug=${encodeURIComponent(ai.slug)}`),
   })
 }
 
@@ -34,5 +36,6 @@ export function getTemplateMetadata(slug: string): Metadata {
     description: tpl.metaDescription,
     path: tpl.href,
     keywords: tpl.keywords,
+    image: absoluteUrl(`/api/og?kind=template&slug=${encodeURIComponent(tpl.slug)}`),
   })
 }

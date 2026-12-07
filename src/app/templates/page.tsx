@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { GradientHeading } from '@/components/ui/GradientHeading'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { RelatedResources } from '@/components/seo/RelatedResources'
+import { JsonLd, buildCollectionSchema } from '@/components/seo/JsonLd'
 import { buildPageMetadata } from '@/lib/seo'
 import { TEMPLATES_REGISTRY } from '@/lib/data/hubs-data'
 import { Layout, ArrowRight } from 'lucide-react'
@@ -19,9 +20,17 @@ export const metadata = buildPageMetadata({
 export default function TemplatesHubPage() {
   return (
     <div className="space-y-12">
+      <JsonLd
+        data={buildCollectionSchema({
+          title: 'Developer Templates & Boilerplates',
+          description: 'Copy-ready configuration schemas, Markdown blueprints, and Docker stacks.',
+          path: '/templates',
+          items: TEMPLATES_REGISTRY.map((t) => ({ name: t.title, href: t.href })),
+        })}
+      />
       <header className="space-y-4 max-w-3xl">
         <Breadcrumbs items={[{ name: 'Templates', href: '/templates' }]} />
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-semibold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-700 dark:text-violet-400 text-xs font-semibold">
           <Layout className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{TEMPLATES_REGISTRY.length} Developer Boilerplates</span>
         </div>

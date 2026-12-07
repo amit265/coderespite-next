@@ -1,0 +1,60 @@
+---
+title: "Fixing PostgreSQL Too Many Clients & Connection Pool Exhaustion"
+description: "Eliminate FATAL sorry too many clients already errors in Node.js serverless APIs with connection pooling, singleton clients, and PgBouncer."
+date: "2026-07-26"
+category: "Databases"
+difficulty: "Intermediate"
+tags: ["mongodb", "nodejs", "docker"]
+topics: ["mongodb", "nodejs", "system-design"]
+---
+
+Opening a fresh PostgreSQL TCP/TLS session inside every Next.js serverless handler or Node route quickly saturates Postgres `max_connections` (often capped around 100 connections).
+
+## Symptoms
+
+```text
+FATAL: sorry, too many clients already
+Error: P1001: Can't reach database server / remaining connection slots reserved
+```
+
+## Root Cause
+
+Each unpooled Postgres connection reserves ~5–10 MB of RAM on the database primary, and serverless runtimes spawn dozens of concurrent workers simultaneously during traffic spikes. Additionally, hot module reloading (`HMR`) during local `next dev` re-instantiates new database client pools on every edit unless attached to `globalThis`.
+
+## Quick Fix
+
+Persist a single client instance across hot reloads in development and route serverless traffic through an external pooler (PgBouncer / Neon / Supabase transaction pooler):
+
+```ts
+import { Pool } from 'pg'
+
+const globalForDb = globalThis as unknown as { pgPool?: Pool }
+
+export const pgPool =
+  globalForDb.pgPool ??
+  new Pool({
+    connectionString: process.env.DATABASE_URL,
+    max: 10,
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 5_000,
+  })
+
+if (process.env.NODE_ENV !== 'production') {
+  globalForDb.pgPool = pgPool
+}
+```
+
+## Deep Explanation
+
+1. **Long-running Node containers** keep `max` connections conservative (`10–20` per pod) multiplied cleanly across replica counts.
+2. **Serverless functions** (Vercel, AWS Lambda) scale horizontally by process, so direct connections overflow Postgres quickly unless pooled externally over transaction-mode PgBouncer.
+3. Always inspect slow or idle locks in production with:
+
+```sql
+SELECT state, count(*) FROM pg_stat_activity GROUP BY state;
+```
+
+## Prevention
+
+- Use `try/finally` (`client.release()`) or top-level `pool.query()` so transactions never leak idle sockets on exceptions.
+- Review indexing patterns in [SQL Indexing & Query Optimization Guide](/learn/databases/sql-indexing-guide) so queries release locks in milliseconds rather than holding sockets for seconds.

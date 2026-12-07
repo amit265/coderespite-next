@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { GradientHeading } from '@/components/ui/GradientHeading'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { RelatedResources } from '@/components/seo/RelatedResources'
+import { JsonLd, buildCollectionSchema } from '@/components/seo/JsonLd'
 import { buildPageMetadata } from '@/lib/seo'
 import { COLLECTIONS_REGISTRY, getCollectionBySlug } from '@/lib/data/hubs-data'
 import { ArrowRight, FolderHeart } from 'lucide-react'
@@ -31,6 +32,7 @@ export async function generateMetadata({
     description: collection.metaDescription,
     path: `/collections/${collection.slug}`,
     keywords: [collection.title.toLowerCase(), 'developer toolkit', 'coderespite collection'],
+    useRouteOgImage: true,
   })
 }
 
@@ -48,6 +50,14 @@ export default async function CollectionDetailPage({
 
   return (
     <div className="space-y-12">
+      <JsonLd
+        data={buildCollectionSchema({
+          title: collection.title,
+          description: collection.description,
+          path: `/collections/${collection.slug}`,
+          items: collection.items.map((item) => ({ name: item.title, href: item.href })),
+        })}
+      />
       <header className="space-y-4 max-w-3xl">
         <Breadcrumbs
           items={[

@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { Suspense, useMemo, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
@@ -16,7 +17,7 @@ const CATEGORIES: Array<'All' | ToolCategory> = [
   'Media & SVG',
 ]
 
-export function ToolsCatalogClient({ initialQuery = '' }: { initialQuery?: string }) {
+function ToolsCatalogInner({ initialQuery }: { initialQuery: string }) {
   const [selectedCategory, setSelectedCategory] = useState<'All' | ToolCategory>('All')
   const [query, setQuery] = useState(initialQuery)
 
@@ -74,7 +75,7 @@ export function ToolsCatalogClient({ initialQuery = '' }: { initialQuery?: strin
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((tool) => (
-          <Card key={tool.slug} className="flex flex-col justify-between group h-full">
+          <Card key={tool.slug} className="deferred-grid-item flex flex-col justify-between group h-full">
             <CardHeader className="space-y-3 pb-4">
               <div className="flex items-center justify-between">
                 <div className={`p-2 rounded-lg border ${tool.color} flex items-center justify-center`}>
@@ -111,5 +112,19 @@ export function ToolsCatalogClient({ initialQuery = '' }: { initialQuery?: strin
         </div>
       )}
     </div>
+  )
+}
+
+function ToolsCatalogWithParams() {
+  const searchParams = useSearchParams()
+  const urlQuery = searchParams.get('q') || ''
+  return <ToolsCatalogInner key={urlQuery} initialQuery={urlQuery} />
+}
+
+export function ToolsCatalogClient() {
+  return (
+    <Suspense fallback={<ToolsCatalogInner initialQuery="" />}>
+      <ToolsCatalogWithParams />
+    </Suspense>
   )
 }

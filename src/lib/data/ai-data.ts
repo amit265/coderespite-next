@@ -70,7 +70,7 @@ export const AI_REGISTRY: AIRegistryItem[] = [
     description:
       'Generate OpenAPI 3.1 YAML or clean Markdown API documentation directly from Express, Next.js, or FastAPI route handlers.',
     metaDescription:
-      'Generate OpenAPI 3.1 specs and Markdown REST API docs from route handler code automatically with AI.',
+      'Generate OpenAPI 3.1 YAML specs and Markdown REST API docs from Next.js, Express, or FastAPI routes with AI, client-side BYOK, and curl examples.',
     category: 'Docs & Prompts',
     topics: ['nodejs', 'nextjs', 'typescript'],
     keywords: ['api documentation generator', 'openapi generator', 'swagger from code'],
@@ -173,7 +173,7 @@ export const AI_REGISTRY: AIRegistryItem[] = [
     description:
       'Draft semantic Conventional Commits (feat, fix, refactor, chore) and PR summaries from git diffs or change notes.',
     metaDescription:
-      'Generate clean Conventional Commit messages and PR descriptions from git diffs automatically.',
+      'Generate crisp Conventional Commit messages (feat, fix, refactor) and structured pull request summaries straight from git diffs using AI or client BYOK.',
     category: 'Docs & Prompts',
     topics: ['git'],
     keywords: ['conventional commit generator', 'git commit message ai', 'pr description generator'],
@@ -299,7 +299,7 @@ export const AI_REGISTRY: AIRegistryItem[] = [
     description:
       'Turn plain-English validation requirements into tested JavaScript/PCRE regular expressions with breakdown notes.',
     metaDescription:
-      'Convert English rules into accurate regular expressions with group explanations and JavaScript usage snippets.',
+      'Convert plain-English matching rules into tested JavaScript/PCRE regular expressions with ReDoS safety notes, group explanations, and live snippets.',
     category: 'Code & Architecture',
     topics: ['javascript', 'typescript'],
     keywords: ['ai regex generator', 'english to regex', 'regular expression builder'],
@@ -330,7 +330,7 @@ export const AI_REGISTRY: AIRegistryItem[] = [
     description:
       'Transform vague prompts into structured role-context-constraint-output LLM instructions for reliable JSON or code output.',
     metaDescription:
-      'Refine rough AI prompts into high-precision structured prompts with role framing, constraints, and output schemas.',
+      'Transform rough drafts into production-ready LLM prompts with role framing, constraints, negative rules, and strict output schemas using AI or BYOK.',
     category: 'Docs & Prompts',
     topics: ['ai-engineering'],
     keywords: ['prompt optimizer', 'prompt engineering tool', 'improve chatgpt prompt'],
@@ -390,7 +390,7 @@ export const AI_REGISTRY: AIRegistryItem[] = [
     description:
       'Audit HTML/JSX snippets for WCAG 2.2 compliance, missing labels, heading hierarchy, keyboard focus, and ARIA pitfalls.',
     metaDescription:
-      'Audit HTML and React JSX for WCAG accessibility issues, semantic landmarks, keyboard navigation, and ARIA roles.',
+      'Audit HTML5 and React JSX components with AI for WCAG 2.2 AA accessibility issues, semantic landmarks, keyboard focus traps, contrast, and ARIA roles.',
     category: 'Quality & Security',
     topics: ['react', 'css', 'performance'],
     keywords: ['wcag accessibility checker', 'aria audit tool', 'react accessibility review'],
@@ -420,7 +420,7 @@ export const AI_REGISTRY: AIRegistryItem[] = [
     description:
       'Transform project bullets into quantified, ATS-parseable software engineering resume summaries in clean Markdown.',
     metaDescription:
-      'Build an ATS-optimized software engineer resume with quantified impact bullets and clean Markdown formatting.',
+      'Build an ATS-optimized software engineer resume with quantified engineering metrics, strong action verbs, and clean recruiter-ready Markdown output.',
     category: 'Career',
     topics: ['career', 'ai-engineering'],
     keywords: ['ats developer resume builder', 'software engineer resume ai', 'tech resume bullets'],
@@ -480,7 +480,7 @@ export const AI_REGISTRY: AIRegistryItem[] = [
     description:
       'Analyze React components, loops, and database calls for N+1 queries, unnecessary re-renders, and Core Web Vitals bottlenecks.',
     metaDescription:
-      'Optimize React rendering, algorithmic Big-O complexity, and Next.js Core Web Vitals (LCP, INP, CLS) with AI.',
+      'Optimize React component rendering, N+1 database loops, algorithmic Big-O complexity, and Next.js Core Web Vitals (LCP, INP, CLS) cleanly with AI.',
     category: 'Quality & Security',
     topics: ['performance', 'react', 'nextjs'],
     keywords: ['react performance audit', 'core web vitals optimizer', 'big o code optimizer'],
@@ -509,7 +509,7 @@ export const AI_REGISTRY: AIRegistryItem[] = [
     description:
       'Draft concise, high-signal engineering cover letters tailored to a target company and role requirements.',
     metaDescription:
-      'Generate crisp, technical software engineering cover letters focused on shipped systems and product impact.',
+      'Generate crisp, personalized software engineering cover letters focused on shipped systems, architecture metrics, and product impact using AI or BYOK.',
     category: 'Career',
     topics: ['career'],
     keywords: ['software engineer cover letter', 'ai cover letter builder', 'tech job application'],

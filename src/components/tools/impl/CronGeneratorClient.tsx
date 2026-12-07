@@ -88,14 +88,14 @@ export function CronGeneratorClient() {
           </div>
 
           {parsed.error ? (
-            <div role="alert" className="p-4 rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-400 text-xs flex items-center gap-2">
+            <div role="alert" className="p-4 rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{parsed.error}</span>
             </div>
           ) : (
             <div className="space-y-4">
               <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-center">
-                <div className="text-[10px] uppercase font-bold tracking-widest text-emerald-400 mb-1">
+                <div className="text-[10px] uppercase font-bold tracking-widest text-emerald-700 dark:text-emerald-400 mb-1">
                   Plain English Schedule
                 </div>
                 <div className="text-sm sm:text-base font-semibold text-foreground">

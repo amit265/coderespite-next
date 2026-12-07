@@ -31,6 +31,8 @@ export interface PageMetadataInput {
   publishedTime?: string
   image?: string
   noIndex?: boolean
+  absoluteTitle?: boolean
+  useRouteOgImage?: boolean
 }
 
 export function absoluteUrl(path: string): string {
@@ -48,12 +50,15 @@ export function buildPageMetadata({
   publishedTime,
   image,
   noIndex = false,
+  absoluteTitle = false,
+  useRouteOgImage = false,
 }: PageMetadataInput): Metadata {
   const canonicalUrl = absoluteUrl(path)
   const ogImg = image || siteConfig.ogImage
+  const socialTitle = absoluteTitle ? title : `${title} | ${siteConfig.title}`
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     keywords: [
       ...keywords,
@@ -81,24 +86,28 @@ export function buildPageMetadata({
       type,
       locale: 'en_US',
       url: canonicalUrl,
-      title: `${title} | ${siteConfig.title}`,
+      title: socialTitle,
       description,
       siteName: siteConfig.title,
       ...(publishedTime ? { publishedTime } : {}),
-      images: [
-        {
-          url: ogImg,
-          width: 1200,
-          height: 630,
-          alt: `${title} — ${siteConfig.title}`,
-        },
-      ],
+      ...(!useRouteOgImage
+        ? {
+            images: [
+              {
+                url: ogImg,
+                width: 1200,
+                height: 630,
+                alt: `${title} — ${siteConfig.title}`,
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} | ${siteConfig.title}`,
+      title: socialTitle,
       description,
-      images: [ogImg],
+      ...(!useRouteOgImage ? { images: [ogImg] } : {}),
       creator: '@amit_265',
     },
   }

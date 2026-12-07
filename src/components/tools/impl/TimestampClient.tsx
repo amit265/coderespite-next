@@ -93,7 +93,7 @@ export function TimestampClient() {
       <Card className="border-violet-500/20 bg-gradient-to-br from-card/30 to-violet-500/5">
         <CardContent className="p-5 flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-violet-500/10 text-violet-400 flex items-center justify-center border border-violet-500/20">
+            <div className="h-9 w-9 rounded-lg bg-violet-500/10 text-violet-700 dark:text-violet-400 flex items-center justify-center border border-violet-500/20">
               <Clock className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -101,7 +101,7 @@ export function TimestampClient() {
                 Current Unix Epoch (Seconds)
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xl font-mono font-black text-violet-400">
+                <span className="text-xl font-mono font-black text-violet-700 dark:text-violet-400">
                   {clock.unix || '...'}
                 </span>
                 <Button variant="ghost" size="sm" className="h-6 px-2 text-[10px]" onClick={() => void handleCopyCurrent()}>
@@ -150,15 +150,15 @@ export function TimestampClient() {
                     Detected unit: {epochResult.unit}
                   </div>
                   <div>
-                    <span className="text-[10px] text-violet-400 font-bold block uppercase">UTC / GMT</span>
+                    <span className="text-[10px] text-violet-700 dark:text-violet-400 font-bold block uppercase">UTC / GMT</span>
                     <span className="text-foreground">{epochResult.gmt}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-violet-400 font-bold block uppercase">Local Time</span>
+                    <span className="text-[10px] text-violet-700 dark:text-violet-400 font-bold block uppercase">Local Time</span>
                     <span className="text-foreground">{epochResult.local}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-violet-400 font-bold block uppercase">ISO 8601</span>
+                    <span className="text-[10px] text-violet-700 dark:text-violet-400 font-bold block uppercase">ISO 8601</span>
                     <span className="text-foreground break-all">{epochResult.iso}</span>
                   </div>
                 </div>
@@ -217,11 +217,11 @@ export function TimestampClient() {
               {dateResult && (
                 <div className="p-4 rounded-lg bg-secondary/20 border border-border/40 space-y-2.5 font-mono text-xs">
                   <div>
-                    <span className="text-[10px] text-blue-400 font-bold block uppercase">Epoch Seconds</span>
+                    <span className="text-[10px] text-blue-700 dark:text-blue-400 font-bold block uppercase">Epoch Seconds</span>
                     <span className="text-foreground select-all">{dateResult.seconds}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-blue-400 font-bold block uppercase">Epoch Milliseconds</span>
+                    <span className="text-[10px] text-blue-700 dark:text-blue-400 font-bold block uppercase">Epoch Milliseconds</span>
                     <span className="text-foreground select-all">{dateResult.millis}</span>
                   </div>
                 </div>
